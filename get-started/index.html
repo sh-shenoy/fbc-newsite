@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · Flameback Capital</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=1796497265">
+<link rel="stylesheet" href="../assets/home.css?v=1796497265">
+<link rel="stylesheet" href="../assets/onboard.css?v=1796497265">
+<script src="../assets/config.js?v=1796497265"></script>
+</head>
+<body>
+<div class="strip">Design preview. Not live. Nothing you type here is sent or saved.</div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/img/flameback-logo.svg" alt="Flameback" width="160" height="39"></a>
+  <nav>
+    <div class="dd"><a href="../who-we-are/">Who we are</a><div class="dd-menu"><a href="../who-we-are/">Investment philosophy</a><a href="../who-we-are/strategy-rd/">Strategy R&amp;D</a><a href="../who-we-are/team/">People</a></div></div>
+    <a class="hide-sm" href="../#doors">Ways to invest</a>
+    <a class="hide-sm" href="../footnotes/">Footnotes</a>
+    <a class="hide-sm" href="../tools/">Tools</a>
+    <a class="hide-sm" href="https://www.flamebackcapital.com/app/login">Log in</a>
+    <a class="hide-sm" href="../#talk">Talk to us</a>
+    <a class="btn-line" href="../get-started/">Get started</a>
+  </nav>
+</div></header>
+
+<main class="wrap ob">
+
+<!-- 0. Start: adviser first, DIY second -->
+<section class="ob-screen" data-screen="start">
+  <div class="ob-hero">
+    <img class="ob-bird" src="../assets/img/tree-flameback.png" alt="" width="1167" height="1434">
+    <div>
+      <p class="eyebrow">Get started</p>
+      <h1>Let&rsquo;s get you invested.</h1>
+      <p class="lead">Most clients start with a conversation. An adviser walks you through everything, and we take care of the paperwork.</p>
+    </div>
+  </div>
+
+  <div class="ob-paths">
+    <article class="ob-path ob-primary">
+      <p class="ob-tag">Recommended</p>
+      <h2>Talk to an adviser.</h2>
+      <p>We understand your goals, set your risk profile with you, and do your KYC and account opening together. You approve each step.</p>
+      <ul class="ob-ticks">
+        <li>One conversation, about 30 minutes</li>
+        <li>We fill in the forms with you</li>
+        <li>No cost and no obligation</li>
+      </ul>
+      <div class="ob-actions">
+        <a class="btn" href="https://newsite.flameback.com/claudepaper/book/">Schedule a call<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 H20 M14 6 L20 12 L14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="link" href="https://wa.me/+919606200921">WhatsApp us</a>
+        <a class="link" href="tel:+918023321099">Call +91 80 2332 1099</a>
+      </div>
+    </article>
+
+    <article class="ob-path">
+      <p class="ob-tag ob-tag-quiet">About 5 minutes</p>
+      <h2>Do it yourself.</h2>
+      <p>Answer a few questions and complete your KYC online. An adviser then checks everything and calls you to finish.</p>
+      <div class="ob-actions"><button class="btn-line ob-go" type="button" data-next="who">Start on my own</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- DIY flow -->
+<section class="ob-screen" data-screen="flow" hidden>
+  <div class="ob-top">
+    <button class="link ob-back" type="button">&larr; Back</button>
+    <span class="ob-count" id="ob-count"></span>
+  </div>
+  <div class="ob-bar"><span id="ob-bar"></span></div>
+
+  <div class="ob-step" data-step="who">
+    <p class="eyebrow">Getting to know you</p>
+    <h2>First, who is investing?</h2>
+    <div class="ob-opts" data-q="who">
+      <button type="button" data-v="individual"><strong>Individual</strong><span>Investing in your own name</span></button>
+      <button type="button" data-v="huf"><strong>HUF</strong><span>Hindu Undivided Family</span></button>
+      <button type="button" data-v="other"><strong>Company, trust or firm</strong><span>Investing on behalf of an entity</span></button>
+    </div>
+  </div>
+
+  <div class="ob-step" data-step="huf-note">
+    <p class="eyebrow">Let us help</p>
+    <h2>An adviser will set this up with you.</h2>
+    <p class="lead">Accounts for families and entities need a few extra documents. It is quicker if we do it together.</p>
+    <div class="ob-actions"><a class="btn" href="https://newsite.flameback.com/claudepaper/book/">Schedule a call</a><a class="link" href="https://wa.me/+919606200921">WhatsApp us</a></div>
+  </div>
+
+  <div class="ob-step" data-step="you">
+    <p class="eyebrow">Your details</p>
+    <h2>How do we reach you?</h2>
+    <form class="ob-form" id="f-you" novalidate>
+      <label class="ob-full">Your full name<input name="name" autocomplete="name" required></label>
+      <label>Mobile number<span class="ob-pre"><span>+91</span><input name="mobile" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" required></span></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="q1">
+    <p class="eyebrow">Question 1 of 5</p>
+    <h2>When are you likely to need this money?</h2>
+    <p class="lead">Your time horizon shapes how much swing your portfolio can live with.</p>
+    <div class="ob-opts" data-q="horizon">
+      <button type="button" data-v="1"><strong>Within 3 years</strong><span>It is set aside for something soon.</span></button>
+      <button type="button" data-v="2"><strong>3 to 7 years</strong><span>A medium-term goal.</span></button>
+      <button type="button" data-v="3"><strong>7 to 15 years</strong><span>A long runway to compound.</span></button>
+      <button type="button" data-v="4"><strong>15 years or more</strong><span>I am in no hurry at all.</span></button>
+    </div>
+  </div>
+
+  <div class="ob-step" data-step="q2">
+    <p class="eyebrow">Question 2 of 5</p>
+    <h2>The market falls 30%. What do you do?</h2>
+    <p class="lead">Tell us how you would actually behave, not how you would like to.</p>
+    <div class="ob-opts" data-q="drop">
+      <button type="button" data-v="1"><strong>Sell everything</strong><span>I cannot watch it fall.</span></button>
+      <button type="button" data-v="2"><strong>Sell some</strong><span>Trim the risk and wait it out.</span></button>
+      <button type="button" data-v="3"><strong>Hold and wait</strong><span>Downturns pass. I sit tight.</span></button>
+      <button type="button" data-v="4"><strong>Invest more</strong><span>Lower prices are a chance to buy.</span></button>
+    </div>
+  </div>
+
+  <div class="ob-step" data-step="q3">
+    <p class="eyebrow">Question 3 of 5</p>
+    <h2>Which portfolio would you pick?</h2>
+    <p class="lead">Each one swings differently in a year. Go with your gut.</p>
+    <div class="ob-opts" data-q="pick">
+      <button type="button" data-v="1"><strong>Steady</strong><span>Average +8% &middot; best +12% &middot; worst &minus;8%</span></button>
+      <button type="button" data-v="2"><strong>Growth</strong><span>Average +12% &middot; best +22% &middot; worst &minus;30%</span></button>
+      <button type="button" data-v="3"><strong>Aggressive</strong><span>Average +18% &middot; best +30% &middot; worst &minus;45%</span></button>
+      <button type="button" data-v="4"><strong>High-octane</strong><span>Average +22% &middot; best +35% &middot; worst &minus;50%</span></button>
+    </div>
+    <p class="ob-fine">Illustrative ranges, not a forecast or a promise of returns.</p>
+  </div>
+
+  <div class="ob-step" data-step="q4">
+    <p class="eyebrow">Question 4 of 5</p>
+    <h2>How experienced an investor are you?</h2>
+    <div class="ob-opts" data-q="exp">
+      <button type="button" data-v="1"><strong>New to it</strong><span>Mostly FDs and savings so far.</span></button>
+      <button type="button" data-v="2"><strong>A little</strong><span>Mutual funds and some stocks.</span></button>
+      <button type="button" data-v="3"><strong>Fairly seasoned</strong><span>Direct equity, bonds, real estate.</span></button>
+      <button type="button" data-v="4"><strong>Very experienced</strong><span>F&amp;O, AIFs and more.</span></button>
+    </div>
+  </div>
+
+  <div class="ob-step" data-step="q5">
+    <p class="eyebrow">Question 5 of 5</p>
+    <h2>What matters most to you?</h2>
+    <div class="ob-opts" data-q="goal">
+      <button type="button" data-v="1"><strong>Protect what I have</strong><span>Keep my capital safe above all.</span></button>
+      <button type="button" data-v="2"><strong>Steady growth</strong><span>Grow gently, without big drops.</span></button>
+      <button type="button" data-v="3"><strong>Build real wealth</strong><span>Some swing for more upside.</span></button>
+      <button type="button" data-v="4"><strong>Maximise growth</strong><span>The highest return on offer.</span></button>
+    </div>
+  </div>
+
+  <div class="ob-step" data-step="kyc">
+    <p class="eyebrow">KYC</p>
+    <h2>Your details, exactly as on your PAN.</h2>
+    <p class="lead">We use these to check your KYC. Keep your PAN card handy.</p>
+    <form class="ob-form" id="f-kyc" novalidate>
+      <label>PAN<input name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F" required></label>
+      <label>Date of birth<input name="dob" type="date" required></label>
+      <label class="ob-full">Full name as on your PAN<input name="pname" required></label>
+      <label class="ob-full">Address<textarea name="addr" rows="3" required></textarea></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Finish</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="done">
+    <p class="eyebrow">All done</p>
+    <h2 id="done-title">Thank you.</h2>
+    <div class="ob-result">
+      <p class="ob-tag">Your risk profile (indicative)</p>
+      <p class="ob-profile" id="done-profile"></p>
+      <p id="done-text"></p>
+    </div>
+    <h3 class="ob-next">What happens next</h3>
+    <ol class="ob-list">
+      <li>An adviser reviews your answers and your KYC.</li>
+      <li>We call you within one business day to agree your profile and the right service for you.</li>
+      <li>We help you sign the agreement and open your account.</li>
+    </ol>
+    <div class="ob-actions"><a class="btn" href="https://newsite.flameback.com/claudepaper/book/">Pick a time for the call</a><a class="link" href="../">Back to home</a></div>
+  </div>
+
+  <aside class="ob-help">Prefer help? <a href="https://wa.me/+919606200921">WhatsApp an adviser</a> or <a href="https://newsite.flameback.com/claudepaper/book/">schedule a call</a>.</aside>
+</section>
+
+</main>
+
+<footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
+  <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Investment Advisors, SEBI RIA No. INA200013798, a unit of Flameback Capital Private Limited. Your final risk profile and the service we recommend are agreed with an adviser. Investment in securities markets is subject to market risks.</p>
+</div></footer>
+<script src="../assets/onboard.js?v=1796497265"></script>
+</body>
+</html>

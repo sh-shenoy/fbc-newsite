@@ -6,6 +6,7 @@ Static site, no build step. Open `index.html` or serve the folder.
 - **Doors** (`#doors`): two questions (India map / globe, then ₹ / $) lead to the right product page.
 - **Product pages**: `advisory/`, `pms/`, `global/`, `qx/` (ported from the paper site), `usa/` (new). Each will move to its own subdomain later.
 - **Menu**: Who we are (Investment philosophy, Strategy R&D, People), Ways to invest, Footnotes (empty for now), Tools (the 20 newsite calculators + Find your fit, under `tools/`), Log in (client portal), Talk to us (the contact section on the home page, merged with Contact).
+- **Get started** (`get-started/`): talk to an adviser (primary, recommended) or do it yourself: who is investing, contact details, 5 risk questions, KYC (PAN, DOB 18+, name, address), indicative risk profile and next steps. Steps and questions follow the app in `sh-shenoy/flameback-site`. Prototype only: answers stay in the browser tab, nothing is sent or saved. `?product=pms` etc. pre-selects a product. Files: `assets/onboard.css`, `assets/onboard.js` (no `site.js` on this page: its preview guard blocks form buttons).
 - Shared paper styles and script: `assets/site.css`, `assets/site.js` (from the paper site); home and doors: `assets/home.css`, `assets/doors.js`; button links: `assets/config.js`.
 - Live: https://sh-shenoy.github.io/fbc-newsite/ (GitHub Pages from `main`).
 

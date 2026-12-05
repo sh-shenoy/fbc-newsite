@@ -65,7 +65,7 @@
 
   function card(p) {
     return '<article class="card"><p class="tag">' + esc(p.tag) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
-      '<div class="go"><a class="btn" href="' + esc(p.url) + '">Explore' + ARROW + '</a><span class="site">' + esc(p.site) + '</span></div></article>';
+      '<div class="go"><a class="btn" href="' + esc(p.url) + '">Explore' + ARROW + '</a><a class="link" href="get-started/?product=' + esc(p.key) + '">Get started</a></div></article>';
   }
 
   function press(attr, val) {
@@ -82,7 +82,7 @@
     if (!d) return;
     $('#result-title').textContent = d.title;
     $('#result-lead').textContent = d.lead;
-    $('#cards').innerHTML = d.products.map(function (k) { return card(PRODUCTS[k]); }).join('');
+    $('#cards').innerHTML = d.products.map(function (k) { var p = PRODUCTS[k]; p.key = k; return card(p); }).join('');
     $('#result-fine').textContent = d.fine || '';
     $('#result-fine').hidden = !d.fine;
     try { localStorage.setItem(KEY, state.from + '-' + state.to); } catch (e) {}

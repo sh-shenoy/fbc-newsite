@@ -1,0 +1,56 @@
+/* Get started: adviser first, then a short do-it-yourself flow (paper look, one question per screen). */
+.ob{max-width:880px}
+.ob-screen{padding:56px 0 24px}
+.ob-hero{display:flex;align-items:flex-end;gap:32px;padding-bottom:36px;border-bottom:1.5px dashed var(--line)}
+.ob-hero>div{display:flex;flex-direction:column;gap:18px}
+.ob-bird{width:150px;height:auto;flex:0 0 auto}
+.ob-paths{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:start}
+.ob-path{display:flex;flex-direction:column;gap:14px;padding:28px 26px;border-radius:2px;background:var(--panel) url(paper-card.png) repeat;background-size:512px 512px;box-shadow:var(--card-shadow)}
+.ob-path p{margin:0;font-size:15.5px;line-height:1.6;color:var(--body)}
+.ob-primary{border-top:3px solid var(--brick);transform:rotate(-.4deg)}
+.ob-path:not(.ob-primary){transform:rotate(.4deg);margin-top:18px}
+.ob-tag{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.ob-tag-quiet{color:var(--muted)}
+.ob-ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--navy)}
+.ob-ticks li::before{content:"\2713";font-family:var(--hand);font-size:22px;color:var(--brick);margin-right:10px}
+.ob-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:8px}
+.ob-go{font:500 15px var(--sans);background:transparent;cursor:pointer}
+
+.ob-top{display:flex;justify-content:space-between;align-items:center}
+.ob-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ob-bar{height:3px;background:var(--line);margin:8px 0 40px;border-radius:2px;overflow:hidden}
+.ob-bar span{display:block;height:100%;width:0;background:var(--brick);transition:width .3s ease}
+.ob-step{display:none;flex-direction:column;gap:18px}
+.ob-step.on{display:flex}
+.ob-opts{display:grid;gap:12px;max-width:620px;margin-top:8px}
+.ob-opts button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:16px 20px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--navy);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.ob-opts button:hover{border-color:var(--brick);transform:translateX(3px)}
+.ob-opts button[aria-pressed="true"]{border-color:var(--brick);box-shadow:inset 3px 0 0 var(--brick)}
+.ob-opts strong{font-family:var(--head);font-weight:600;font-size:18px}
+.ob-opts span{font-size:14px;color:var(--body)}
+.ob-fine{margin:0;font-size:12.5px;color:var(--muted)}
+.ob-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;max-width:620px;margin-top:8px}
+.ob-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:var(--body)}
+.ob-form input,.ob-form textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--navy);font:400 15px var(--sans)}
+.ob-form input[name=pan]{text-transform:uppercase;letter-spacing:.08em}
+.ob-full{grid-column:1/-1}
+.ob-pre{display:flex}.ob-pre>span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:3px 0 0 3px;background:var(--panel);color:var(--muted)}
+.ob-pre input{border-radius:0 3px 3px 0}
+.ob-form .btn{justify-self:start}
+.ob-err{margin:0;min-height:1.3em;font-size:13.5px;font-weight:500;color:var(--brick)}
+.ob-result{padding:24px;border-radius:2px;background:var(--panel) url(paper-card.png) repeat;background-size:512px 512px;box-shadow:var(--card-shadow);max-width:620px;display:flex;flex-direction:column;gap:8px}
+.ob-result p{margin:0;font-size:15.5px;line-height:1.6;color:var(--body)}
+.ob-profile{font-family:var(--hand)!important;font-weight:600;font-size:40px!important;line-height:1!important;color:var(--brick)!important}
+.ob-next{margin-top:16px}
+.ob-list{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15.5px;line-height:1.55;color:var(--body);max-width:620px}
+.ob-help{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.ob-help a{color:var(--brick)}
+@media (max-width:640px){
+  .ob-screen{padding:32px 0 16px}
+  .ob-hero{align-items:flex-start;flex-direction:column-reverse;gap:8px}
+  .ob-bird{width:96px;align-self:flex-end;margin-top:-8px}
+  .ob-paths{grid-template-columns:minmax(0,1fr)}
+  .ob-path:not(.ob-primary){margin-top:0}
+  .ob-form{grid-template-columns:minmax(0,1fr)}
+  .ob-form .btn{width:100%;justify-content:center}
+}
