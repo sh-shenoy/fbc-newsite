@@ -1,0 +1,20 @@
+# Flameback new site (demo)
+
+Static site, no build step. Open `index.html` or serve the folder.
+
+- **Home**: hero, how we invest, Talk to us.
+- **Doors** (`#doors`): two questions lead to the right product site.
+
+| Based in | Invest in | Shows |
+|---|---|---|
+| India | India | Advisory (min ₹10L) · PMS (min ₹50L) · QX India (min ₹1Cr) |
+| Outside India | India | Same as India → India |
+| India | US | Global investing: IBKR via LRS → global.flameback.com |
+| Outside India | US | Flameback USA: IBKR → flamebackusa.com |
+
+Product text, minimums and links: `PRODUCTS` and `DOORS` at the top of `assets/site.js`.
+The last choice is remembered in the browser (localStorage `fb-door`).
+
+Design language: the paper site (`newsite.flameback.com/claudepaper`): paper texture, navy `#1B2A4A`,
+brick `#A83F32`, Archivo headings, Inter body, EB Garamond lead text, Caveat handwritten notes.
+SMA is left out for now.

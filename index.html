@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flameback Capital</title>
+<meta name="description" content="Flameback Capital. A methodical, rules-based approach to patiently compound your wealth, in India and the US.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="strip">Design preview. Not live.</div>
+
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="./"><img src="assets/img/flameback-logo.svg" alt="Flameback" width="160" height="39"></a>
+  <nav>
+    <a class="hide-sm" href="#doors">Invest with us</a>
+    <a class="btn-line" href="#talk">Talk to us</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-txt">
+    <p class="eyebrow">Quantitative wealth management</p>
+    <h1>We use a methodical approach to patiently compound your wealth.</h1>
+    <p class="lead">We invest by rules that we have researched and tested, in India and in the US.</p>
+    <div class="ctas">
+      <a class="btn" href="#talk">Talk to us<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 H20 M14 6 L20 12 L14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link" href="#doors">Find the right way to invest<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4 V20 M6 14 L12 20 L18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="assets/img/tree-flameback.png" alt="A pencil drawing of a tree with a flameback woodpecker on its trunk and a bench beneath the branches." width="1160" height="1440">
+    <p class="note">The flameback is a woodpecker found in Southern India.</p>
+  </div>
+</section>
+
+<section class="sec" id="doors">
+  <p class="eyebrow">Invest with us</p>
+  <h2>Two questions, and we will show you the way in.</h2>
+
+  <div class="step" id="step-from">
+    <div class="step-head"><span class="step-num">1</span><h3>Where are you based?</h3></div>
+    <div class="doors" role="group" aria-label="Where are you based?">
+      <button class="door" type="button" data-from="in" aria-pressed="false">
+        <svg viewBox="0 0 54 72" aria-hidden="true"><path d="M6 70 L6.5 10 C6.8 6 9 3.6 13 3.4 L41 3 C45 3.2 47.4 5.6 47.6 9.6 L48 70" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round"/><path d="M2 70.5 L52 69.6" stroke="#1B2A4A" stroke-width="1.4" stroke-linecap="round"/><circle cx="40" cy="40" r="2.2" fill="#A83F32"/></svg>
+        <span><strong>India</strong><span class="sub">I live in India.</span></span>
+      </button>
+      <button class="door" type="button" data-from="out" aria-pressed="false">
+        <svg viewBox="0 0 54 72" aria-hidden="true"><path d="M6 70 L6.5 10 C6.8 6 9 3.6 13 3.4 L41 3 C45 3.2 47.4 5.6 47.6 9.6 L48 70" fill="none" stroke="#1B2A4A" stroke-width="1.6" stroke-linecap="round"/><path d="M2 70.5 L52 69.6" stroke="#1B2A4A" stroke-width="1.4" stroke-linecap="round"/><path d="M8 69 L8.5 12 L30 17 L29.6 66 Z" fill="#F1E4DF" stroke="#A83F32" stroke-width="1.4" stroke-linejoin="round"/><circle cx="25" cy="41" r="2" fill="#A83F32"/></svg>
+        <span><strong>Outside India</strong><span class="sub">I live in another country.</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="step" id="step-to" hidden>
+    <div class="step-head"><span class="step-num">2</span><h3>Where do you want to invest?</h3></div>
+    <div class="doors" role="group" aria-label="Where do you want to invest?">
+      <button class="door" type="button" data-to="in" aria-pressed="false">
+        <span class="glyph" aria-hidden="true">&#8377;</span>
+        <span><strong>India</strong><span class="sub">Indian stocks, ETFs and funds.</span></span>
+      </button>
+      <button class="door" type="button" data-to="us" aria-pressed="false">
+        <span class="glyph" aria-hidden="true">$</span>
+        <span><strong>The US</strong><span class="sub">US stocks and ETFs.</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="result" id="result" hidden aria-live="polite">
+    <div class="result-head">
+      <h3 id="result-title"></h3>
+      <button class="link" type="button" id="restart">Start again</button>
+    </div>
+    <p class="lead" id="result-lead"></p>
+    <div class="cards" id="cards"></div>
+    <p class="fine" id="result-fine"></p>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="eyebrow">How we invest</p>
+  <h2>We invest by rules that we have researched and tested.</h2>
+  <div class="pillars">
+    <div class="pillar"><h3>Research</h3><p>We search the markets for patterns.</p></div>
+    <div class="pillar"><h3>Codify</h3><p>We define each pattern as a set of rules.</p></div>
+    <div class="pillar"><h3>Test</h3><p>We prove each rule on real data, and we sharpen it.</p></div>
+    <div class="pillar"><h3>Deploy</h3><p>We run the strategy live and with discipline.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="talk">
+  <div class="talk">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <p class="eyebrow">Talk to us</p>
+      <h2>What would you like your wealth to do?</h2>
+      <p class="lead">Let&rsquo;s start with a conversation about what matters to you.</p>
+      <div class="ctas"><a class="btn" href="https://newsite.flameback.com/claudepaper/book/">Schedule a call<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 H20 M14 6 L20 12 L14 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    </div>
+    <div class="contact">
+      <div><p class="tag">Call</p><a href="tel:+918023321099">+91 80 2332 1099</a><p>Indian business hours</p></div>
+      <div><p class="tag">Email</p><a href="mailto:support@flamebackcapital.com">support@flamebackcapital.com</a></div>
+      <div><p class="tag">Meet</p><p>Monday to Saturday, 10 am to 8 pm IST</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <div class="row">
+    <img src="assets/img/flameback-logo.svg" alt="Flameback" width="140" height="34">
+    <div>Flameback Investment Advisors, SEBI RIA No. INA200013798 &middot; BSE Enlistment No. 1739</div>
+  </div>
+  <p class="legal">Flameback Investment Advisors is a unit of Flameback Capital Private Limited (CIN: U65999KA2016PTC096684). Investment in securities markets is subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with BSE and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. Past performance is not a guide to future returns.</p>
+</div></footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
