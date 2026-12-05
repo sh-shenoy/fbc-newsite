@@ -1,7 +1,7 @@
 // Get started: adviser first. The do-it-yourself flow asks the app's full risk profile (flameback-site),
 // keeps answers in memory only, and sends or saves nothing.
 (function () {
-  var ORDER = ['who', 'you', 'finances', 'streams', 'security', 'outlook', 'family', 'drop', 'pick', 'experience', 'restrictions', 'kyc', 'done'];
+  var ORDER = ['who', 'you', 'age', 'money', 'worth', 'dependants', 'home', 'streams', 'security', 'outlook', 'family', 'drop', 'pick', 'experience', 'goal', 'restrictions', 'kyc', 'done'];
   var PRODUCTS = { advisory: 'Advisory', pms: 'Portfolio Management Service', qx: 'QX India', global: 'Global investing', usa: 'Flameback USA' };
   var product = PRODUCTS[new URLSearchParams(location.search).get('product')] || '';
   var answers = {}, chips = {}, history = [];
@@ -70,16 +70,16 @@
       f.addEventListener(t, function (e) { if (e.target.matches('input, textarea, .ob-chips button')) $('.ob-err', f).textContent = ''; });
     });
   });
-  $('[data-chip=goal]').addEventListener('click', function () { $('#f-restr .ob-err').textContent = ''; });
 
   function err(form, msg) { $('.ob-err', form).textContent = msg; return false; }
   function num(el) { var v = (el.value || '').replace(/[^\d]/g, ''); return v ? +v : 0; }
 
   // Money fields: digits only, Indian grouping as you type; savings rate updates live.
-  var fin = $('#f-fin');
-  $$('.ob-pre input', fin).forEach(function (el) {
+  var fin = $('#f-money');
+  $$('#f-money .ob-pre input, #f-worth .ob-pre input').forEach(function (el) {
     el.addEventListener('input', function () {
       var n = num(el); el.value = n ? n.toLocaleString('en-IN') : '';
+      if (!fin.contains(el)) return;
       var inc = num(fin.income), out = (num(fin.expenses) + num(fin.emis)) * 12;
       $('#ob-rate').textContent = inc ? Math.round((inc - out) / inc * 100) + '%' : '—';
     });
@@ -95,23 +95,26 @@
 
   function adult(v) { var d = new Date(v), t = new Date(); t.setFullYear(t.getFullYear() - 18); return d <= t; }
 
-  fin.addEventListener('submit', function (e) {
+  $('#f-age').addEventListener('submit', function (e) {
     e.preventDefault(); var f = e.target;
     if (!f.dob.value) return err(f, 'Please enter your date of birth.');
     if (!adult(f.dob.value)) return err(f, 'You need to be 18 or older to open an account.');
+    err(f, ''); answers.dob = f.dob.value; next('age');
+  });
+
+  fin.addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target;
     if (!num(f.income)) return err(f, 'Please enter your annual income after tax.');
     if (!num(f.expenses)) return err(f, 'Please enter your monthly expenses.');
-    if (chips.dependants == null) return err(f, 'Please tell us how many people depend on you.');
-    if (!chips.home) return err(f, 'Please pick your current home.');
-    err(f, ''); answers.dob = f.dob.value; next('finances');
+    err(f, ''); next('money');
   });
+
+  $('#f-worth').addEventListener('submit', function (e) { e.preventDefault(); next('worth'); });
 
   $('[data-cont="experience"]').addEventListener('click', function () { next('experience'); });
 
   $('#f-restr').addEventListener('submit', function (e) {
-    e.preventDefault(); var f = e.target;
-    if (!chips.goal) return err(f, 'Please pick how you want to grow your wealth with us.');
-    err(f, ''); next('restrictions');
+    e.preventDefault(); next('restrictions');
   });
 
   $('#f-kyc').addEventListener('submit', function (e) {
@@ -134,7 +137,7 @@
     s.push(+answers.drop || 2);
     s.push(+answers.pick || 2);
     var x = (chips.experience || []).length; s.push(x === 0 ? 1 : x <= 2 ? 2 : x <= 5 ? 3 : 4);
-    var g = +chips.goal || 2; s.push(g, g); // the app says the goal shapes the final score: counted twice
+    var g = +answers.goal || 2; s.push(g, g); // the app says the goal shapes the final score: counted twice
     var avg = s.reduce(function (a, b) { return a + b; }, 0) / s.length;
     var p = avg < 1.9 ? ['Conservative', 'You want to protect your capital first. We would start you on our steadier strategies.']
       : avg < 2.6 ? ['Moderate', 'You want steady growth and can live with some ups and downs.']

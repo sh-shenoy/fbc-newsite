@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=1796497265">
 <link rel="stylesheet" href="../assets/home.css?v=1796497265">
-<link rel="stylesheet" href="../assets/onboard.css?v=1796498590">
+<link rel="stylesheet" href="../assets/onboard.css?v=1796498919">
 <script src="../assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -95,23 +95,50 @@
     </form>
   </div>
 
-  <div class="ob-step" data-step="finances">
+  <div class="ob-step" data-step="age">
     <p class="eyebrow">Your finances</p>
-    <h2>Your finances.</h2>
-    <p class="lead">Seven numbers that set your baseline — what you can invest, and how much risk you can take.</p>
-    <form class="ob-form" id="f-fin" novalidate>
-      <label>Date of birth<input name="dob" type="date" required><small>For KYC — and to confirm you&rsquo;re 18 or over.</small></label>
-      <label>Annual income — after tax<span class="ob-pre"><span>&#8377;</span><input name="income" inputmode="numeric" required></span></label>
-      <label>Monthly expenses<span class="ob-pre"><span>&#8377;</span><input name="expenses" inputmode="numeric" required></span><small>Household spend, excluding loan EMIs — it tells us how many months of life your income covers.</small></label>
-      <label>Monthly EMIs<span class="ob-pre"><span>&#8377;</span><input name="emis" inputmode="numeric"></span><small>All loan repayments combined. Enter 0 if you have none.</small></label>
-      <label>Total assets<span class="ob-pre"><span>&#8377;</span><input name="assets" inputmode="numeric"></span><small>Everything combined — savings, investments, property.</small></label>
-      <label>Total liabilities<span class="ob-pre"><span>&#8377;</span><input name="liabilities" inputmode="numeric"></span><small>Outstanding loans across everything.</small></label>
-      <div class="ob-full ob-field"><span>People financially dependent on you</span><div class="ob-chips" data-chip="dependants"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4+</button></div></div>
-      <div class="ob-full ob-field"><span>Your current home</span><div class="ob-chips" data-chip="home"><button type="button" data-v="rented">Rented / leased</button><button type="button" data-v="owned">Owned outright</button><button type="button" data-v="mortgage">Owned under mortgage</button></div></div>
-      <p class="ob-full ob-rate">Estimated savings rate <strong id="ob-rate">—</strong></p>
+    <h2>When were you born?</h2>
+    <form class="ob-form" id="f-age" novalidate>
+      <label class="ob-full">Date of birth<input name="dob" type="date" required><small>For KYC &mdash; and to confirm you&rsquo;re 18 or over.</small></label>
       <p class="ob-err ob-full" aria-live="polite"></p>
       <button class="btn ob-full" type="submit">Continue &rarr;</button>
     </form>
+  </div>
+
+  <div class="ob-step" data-step="money">
+    <p class="eyebrow">Your finances</p>
+    <h2>What comes in, and what goes out?</h2>
+    <form class="ob-form" id="f-money" novalidate>
+      <label class="ob-full">Annual income &mdash; after tax<span class="ob-pre"><span>&#8377;</span><input name="income" inputmode="numeric" required></span></label>
+      <label class="ob-full">Monthly expenses<span class="ob-pre"><span>&#8377;</span><input name="expenses" inputmode="numeric" required></span><small>Household spend, excluding loan EMIs.</small></label>
+      <label class="ob-full">Monthly EMIs<span class="ob-pre"><span>&#8377;</span><input name="emis" inputmode="numeric"></span><small>All loan repayments combined. Enter 0 if you have none.</small></label>
+      <p class="ob-full ob-rate">Estimated savings rate <strong id="ob-rate">&mdash;</strong></p>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="worth">
+    <p class="eyebrow">Your finances</p>
+    <h2>What you own, and what you owe.</h2>
+    <form class="ob-form" id="f-worth" novalidate>
+      <label class="ob-full">Total assets<span class="ob-pre"><span>&#8377;</span><input name="assets" inputmode="numeric"></span><small>Everything combined &mdash; savings, investments, property.</small></label>
+      <label class="ob-full">Total liabilities<span class="ob-pre"><span>&#8377;</span><input name="liabilities" inputmode="numeric"></span><small>Outstanding loans across everything.</small></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="dependants">
+    <p class="eyebrow">Your finances</p>
+    <h2>People financially dependent on you</h2>
+    <div class="ob-opts" data-q="dependants"><button type="button" data-v="0"><strong>0</strong></button><button type="button" data-v="1"><strong>1</strong></button><button type="button" data-v="2"><strong>2</strong></button><button type="button" data-v="3"><strong>3</strong></button><button type="button" data-v="4"><strong>4+</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="home">
+    <p class="eyebrow">Your finances</p>
+    <h2>Your current home</h2>
+    <div class="ob-opts" data-q="home"><button type="button" data-v="rented"><strong>Rented / leased</strong></button><button type="button" data-v="owned"><strong>Owned outright</strong></button><button type="button" data-v="mortgage"><strong>Owned under mortgage</strong></button></div>
   </div>
 
   <div class="ob-step" data-step="streams">
@@ -168,13 +195,17 @@
     <div class="ob-actions"><button class="btn ob-cont" type="button" data-cont="experience">Continue &rarr;</button></div>
   </div>
 
+  <div class="ob-step" data-step="goal">
+    <p class="eyebrow">Your goal</p>
+    <h2>How do you want to grow your wealth with us?</h2>
+    <p class="lead">Pick the pace that fits &mdash; it maps to your strategy and your policy statement.</p>
+    <div class="ob-opts" data-q="goal"><button type="button" data-v="1"><strong>Preserve capital</strong></button><button type="button" data-v="2"><strong>Steady growth</strong></button><button type="button" data-v="3"><strong>Build wealth</strong></button><button type="button" data-v="4"><strong>Max growth</strong></button></div>
+  </div>
+
   <div class="ob-step" data-step="restrictions">
     <p class="eyebrow">The fine print</p>
-    <h2>What&rsquo;s this money for — and what&rsquo;s off-limits?</h2>
-    <p class="lead">This shapes your final score; the rest just tells us what to leave out.</p>
-    <h3>How do you want to grow your wealth with us?</h3>
-    <p class="ob-fine">Pick the pace that fits — it maps to your strategy and your policy statement.</p>
-    <div class="ob-chips" data-chip="goal"><button type="button" data-v="1">Preserve capital</button><button type="button" data-v="2">Steady growth</button><button type="button" data-v="3">Build wealth</button><button type="button" data-v="4">Max growth</button></div>
+    <h2>Anything off-limits?</h2>
+    <p class="lead">All optional. Skip it if nothing comes to mind.</p>
     <form class="ob-form" id="f-restr" novalidate>
       <label class="ob-full"><span>Restricted stocks <em>Optional</em></span><input name="stocks"><small>Employer-restricted tickers we should never touch. Comma-separated.</small></label>
       <div class="ob-full ob-field"><span>Sectors to avoid <em>Optional</em></span><small>A hard filter — we&rsquo;ll keep these out of your portfolio entirely.</small><div class="ob-chips ob-multi" data-chip="sectors"><button type="button" data-v="Tobacco">Tobacco</button><button type="button" data-v="Alcohol">Alcohol</button><button type="button" data-v="Gambling">Gambling</button><button type="button" data-v="Weapons &amp; Defence">Weapons &amp; Defence</button><button type="button" data-v="Adult Content">Adult Content</button><button type="button" data-v="Fossil Fuels">Fossil Fuels</button><button type="button" data-v="Animal Testing">Animal Testing</button></div></div>
@@ -223,6 +254,6 @@
 <footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
   <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Investment Advisors, SEBI RIA No. INA200013798, a unit of Flameback Capital Private Limited. Your final risk profile and the service we recommend are agreed with an adviser. Investment in securities markets is subject to market risks.</p>
 </div></footer>
-<script src="../assets/onboard.js?v=1796498590"></script>
+<script src="../assets/onboard.js?v=1796498919"></script>
 </body>
 </html>
