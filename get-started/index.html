@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=1796497265">
 <link rel="stylesheet" href="../assets/home.css?v=1796497265">
-<link rel="stylesheet" href="../assets/onboard.css?v=1796497688">
+<link rel="stylesheet" href="../assets/onboard.css?v=1796498590">
 <script src="../assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -70,12 +70,10 @@
 
   <div class="ob-step" data-step="who">
     <p class="eyebrow">Getting to know you</p>
-    <h2>First, who is investing?</h2>
-    <div class="ob-opts" data-q="who">
-      <button type="button" data-v="individual"><strong>Individual</strong><span>Investing in your own name</span></button>
-      <button type="button" data-v="huf"><strong>HUF</strong><span>Hindu Undivided Family</span></button>
-      <button type="button" data-v="other"><strong>Company, trust or firm</strong><span>Investing on behalf of an entity</span></button>
-    </div>
+    <h2>A few questions about you.</h2>
+    <p class="lead">They set your risk profile and the portfolio we build — about 3 minutes.</p>
+    <h3>First — who&rsquo;s investing?</h3>
+    <div class="ob-opts" data-q="who"><button type="button" data-v="individual"><strong>Individual</strong><span>Investing in your own name</span></button><button type="button" data-v="huf"><strong>HUF</strong><span>Hindu Undivided Family</span></button><button type="button" data-v="other"><strong>Financial Intermediary</strong><span>Investing on behalf of clients</span></button></div>
   </div>
 
   <div class="ob-step" data-step="huf-note">
@@ -97,63 +95,93 @@
     </form>
   </div>
 
-  <div class="ob-step" data-step="q1">
-    <p class="eyebrow">Question 1 of 5</p>
-    <h2>When are you likely to need this money?</h2>
-    <p class="lead">Your time horizon shapes how much swing your portfolio can live with.</p>
-    <div class="ob-opts" data-q="horizon">
-      <button type="button" data-v="1"><strong>Within 3 years</strong><span>It is set aside for something soon.</span></button>
-      <button type="button" data-v="2"><strong>3 to 7 years</strong><span>A medium-term goal.</span></button>
-      <button type="button" data-v="3"><strong>7 to 15 years</strong><span>A long runway to compound.</span></button>
-      <button type="button" data-v="4"><strong>15 years or more</strong><span>I am in no hurry at all.</span></button>
-    </div>
+  <div class="ob-step" data-step="finances">
+    <p class="eyebrow">Your finances</p>
+    <h2>Your finances.</h2>
+    <p class="lead">Seven numbers that set your baseline — what you can invest, and how much risk you can take.</p>
+    <form class="ob-form" id="f-fin" novalidate>
+      <label>Date of birth<input name="dob" type="date" required><small>For KYC — and to confirm you&rsquo;re 18 or over.</small></label>
+      <label>Annual income — after tax<span class="ob-pre"><span>&#8377;</span><input name="income" inputmode="numeric" required></span></label>
+      <label>Monthly expenses<span class="ob-pre"><span>&#8377;</span><input name="expenses" inputmode="numeric" required></span><small>Household spend, excluding loan EMIs — it tells us how many months of life your income covers.</small></label>
+      <label>Monthly EMIs<span class="ob-pre"><span>&#8377;</span><input name="emis" inputmode="numeric"></span><small>All loan repayments combined. Enter 0 if you have none.</small></label>
+      <label>Total assets<span class="ob-pre"><span>&#8377;</span><input name="assets" inputmode="numeric"></span><small>Everything combined — savings, investments, property.</small></label>
+      <label>Total liabilities<span class="ob-pre"><span>&#8377;</span><input name="liabilities" inputmode="numeric"></span><small>Outstanding loans across everything.</small></label>
+      <div class="ob-full ob-field"><span>People financially dependent on you</span><div class="ob-chips" data-chip="dependants"><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4+</button></div></div>
+      <div class="ob-full ob-field"><span>Your current home</span><div class="ob-chips" data-chip="home"><button type="button" data-v="rented">Rented / leased</button><button type="button" data-v="owned">Owned outright</button><button type="button" data-v="mortgage">Owned under mortgage</button></div></div>
+      <p class="ob-full ob-rate">Estimated savings rate <strong id="ob-rate">—</strong></p>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
   </div>
 
-  <div class="ob-step" data-step="q2">
-    <p class="eyebrow">Question 2 of 5</p>
-    <h2>The market falls 30%. What do you do?</h2>
-    <p class="lead">Tell us how you would actually behave, not how you would like to.</p>
-    <div class="ob-opts" data-q="drop">
-      <button type="button" data-v="1"><strong>Sell everything</strong><span>I cannot watch it fall.</span></button>
-      <button type="button" data-v="2"><strong>Sell some</strong><span>Trim the risk and wait it out.</span></button>
-      <button type="button" data-v="3"><strong>Hold and wait</strong><span>Downturns pass. I sit tight.</span></button>
-      <button type="button" data-v="4"><strong>Invest more</strong><span>Lower prices are a chance to buy.</span></button>
-    </div>
+  <div class="ob-step" data-step="streams">
+    <p class="eyebrow">Your finances</p>
+    <h2>How many income streams does your household have?</h2>
+    <p class="lead">Salary, business, rent, dividends — count each separate source.</p>
+    <div class="ob-opts" data-q="streams"><button type="button" data-v="0"><strong>0</strong></button><button type="button" data-v="1"><strong>1</strong></button><button type="button" data-v="2"><strong>2</strong></button><button type="button" data-v="3"><strong>3</strong></button><button type="button" data-v="4"><strong>4+</strong></button></div>
+    <details class="ob-why"><summary>Why we ask</summary><p>Multiple streams cushion against any single source drying up. It shapes how aggressive a portfolio you can comfortably hold.</p></details>
   </div>
 
-  <div class="ob-step" data-step="q3">
-    <p class="eyebrow">Question 3 of 5</p>
+  <div class="ob-step" data-step="security">
+    <p class="eyebrow">Your finances</p>
+    <h2>How secure is your primary income?</h2>
+    <p class="lead">It tells us how much risk your income can support.</p>
+    <div class="ob-opts" data-q="security"><button type="button" data-v="4"><strong>Very secure</strong></button><button type="button" data-v="3"><strong>Secure</strong></button><button type="button" data-v="2"><strong>Uncertain</strong></button><button type="button" data-v="1"><strong>At risk</strong></button></div>
+    <details class="ob-why"><summary>Why we ask</summary><p>Income stability changes your safety net. Secure income lets us hold longer-horizon positions; uncertain income means a larger cash buffer.</p></details>
+  </div>
+
+  <div class="ob-step" data-step="outlook">
+    <p class="eyebrow">Your finances</p>
+    <h2>Over the next five years, your income will&hellip;</h2>
+    <p class="lead">Your best estimate for the next five years.</p>
+    <div class="ob-opts" data-q="outlook"><button type="button" data-v="5"><strong>Rise significantly</strong></button><button type="button" data-v="4"><strong>Rise moderately</strong></button><button type="button" data-v="3"><strong>Stay about the same</strong></button><button type="button" data-v="2"><strong>Reduce</strong></button><button type="button" data-v="1"><strong>Drop drastically</strong></button></div>
+    <details class="ob-why"><summary>Why we ask</summary><p>Where your income is heading shapes how much risk we should take today. Rising income lets us compound aggressively; falling calls for capital preservation.</p></details>
+  </div>
+
+  <div class="ob-step" data-step="family">
+    <p class="eyebrow">Your finances</p>
+    <h2>Where do you sit, next to your parents&rsquo; generation?</h2>
+    <p class="lead">Generational starting point matters. If you&rsquo;re ahead of where your parents were, you have margin for risk. If you&rsquo;re rebuilding, capital protection comes first.</p>
+    <div class="ob-opts" data-q="family"><button type="button" data-v="4"><strong>Way beyond my needs</strong></button><button type="button" data-v="3"><strong>Significantly above</strong></button><button type="button" data-v="2"><strong>Somewhat above</strong></button><button type="button" data-v="1"><strong>About the same</strong></button><button type="button" data-v="na"><strong>N/A</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="drop">
+    <p class="eyebrow">How you&rsquo;d behave</p>
+    <h2>The market falls 30%. Your portfolio drops with it. Your move?</h2>
+    <p class="lead">Your true risk tolerance only shows up in a downturn. We need to know how you&rsquo;d actually behave — not how you&rsquo;d like to behave — so we never put you in something you&rsquo;d panic out of.</p>
+    <div class="ob-opts" data-q="drop"><button type="button" data-v="1"><strong>Sell everything</strong></button><button type="button" data-v="2"><strong>Sell some, reduce exposure</strong></button><button type="button" data-v="3"><strong>Hold and wait</strong></button><button type="button" data-v="4"><strong>Invest more at lower prices</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="pick">
+    <p class="eyebrow">How you&rsquo;d behave</p>
     <h2>Which portfolio would you pick?</h2>
-    <p class="lead">Each one swings differently in a year. Go with your gut.</p>
-    <div class="ob-opts" data-q="pick">
-      <button type="button" data-v="1"><strong>Steady</strong><span>Average +8% &middot; best +12% &middot; worst &minus;8%</span></button>
-      <button type="button" data-v="2"><strong>Growth</strong><span>Average +12% &middot; best +22% &middot; worst &minus;30%</span></button>
-      <button type="button" data-v="3"><strong>Aggressive</strong><span>Average +18% &middot; best +30% &middot; worst &minus;45%</span></button>
-      <button type="button" data-v="4"><strong>High-octane</strong><span>Average +22% &middot; best +35% &middot; worst &minus;50%</span></button>
-    </div>
-    <p class="ob-fine">Illustrative ranges, not a forecast or a promise of returns.</p>
+    <p class="lead">We want to see what you actually prefer when returns are abstract numbers — not what you&rsquo;ve been told you should prefer. The behavioural pick often differs from the stated risk tolerance.</p>
+    <div class="ob-opts" data-q="pick"><button type="button" data-v="1"><strong>Steady</strong><span>Avg +8% &middot; Best +12% &middot; Worst &minus;8%</span></button><button type="button" data-v="2"><strong>Growth</strong><span>Avg +12% &middot; Best +22% &middot; Worst &minus;30%</span></button><button type="button" data-v="3"><strong>Aggressive</strong><span>Avg +18% &middot; Best +30% &middot; Worst &minus;45%</span></button><button type="button" data-v="4"><strong>High-octane</strong><span>Avg +22% &middot; Best +35% &middot; Worst &minus;50%</span></button></div>
   </div>
 
-  <div class="ob-step" data-step="q4">
-    <p class="eyebrow">Question 4 of 5</p>
-    <h2>How experienced an investor are you?</h2>
-    <div class="ob-opts" data-q="exp">
-      <button type="button" data-v="1"><strong>New to it</strong><span>Mostly FDs and savings so far.</span></button>
-      <button type="button" data-v="2"><strong>A little</strong><span>Mutual funds and some stocks.</span></button>
-      <button type="button" data-v="3"><strong>Fairly seasoned</strong><span>Direct equity, bonds, real estate.</span></button>
-      <button type="button" data-v="4"><strong>Very experienced</strong><span>F&amp;O, AIFs and more.</span></button>
-    </div>
+  <div class="ob-step" data-step="experience">
+    <p class="eyebrow">Your experience</p>
+    <h2>What have you invested in before?</h2>
+    <p class="lead">Tick everything you&rsquo;ve held — it tells us which strategies you&rsquo;re ready for. There&rsquo;s no right number, and nothing here is a hard gate.</p>
+    <div class="ob-chips ob-multi" data-chip="experience"><button type="button" data-v="FDs / Savings Accounts">FDs / Savings Accounts</button><button type="button" data-v="Mutual Funds">Mutual Funds</button><button type="button" data-v="Bonds / NCDs">Bonds / NCDs</button><button type="button" data-v="Indian Stocks">Indian Stocks</button><button type="button" data-v="F&amp;O">F&amp;O</button><button type="button" data-v="US / International Equities">US / International Equities</button><button type="button" data-v="Real Estate">Real Estate</button><button type="button" data-v="Gold / SGBs">Gold / SGBs</button><button type="button" data-v="Crypto / Digital Assets">Crypto / Digital Assets</button><button type="button" data-v="AIFs / PMS">AIFs / PMS</button></div>
+    <p class="ob-fine">None of these? That&rsquo;s perfectly fine — leave them blank and we&rsquo;ll start you on our steadier strategies.</p>
+    <div class="ob-actions"><button class="btn ob-cont" type="button" data-cont="experience">Continue &rarr;</button></div>
   </div>
 
-  <div class="ob-step" data-step="q5">
-    <p class="eyebrow">Question 5 of 5</p>
-    <h2>What matters most to you?</h2>
-    <div class="ob-opts" data-q="goal">
-      <button type="button" data-v="1"><strong>Protect what I have</strong><span>Keep my capital safe above all.</span></button>
-      <button type="button" data-v="2"><strong>Steady growth</strong><span>Grow gently, without big drops.</span></button>
-      <button type="button" data-v="3"><strong>Build real wealth</strong><span>Some swing for more upside.</span></button>
-      <button type="button" data-v="4"><strong>Maximise growth</strong><span>The highest return on offer.</span></button>
-    </div>
+  <div class="ob-step" data-step="restrictions">
+    <p class="eyebrow">The fine print</p>
+    <h2>What&rsquo;s this money for — and what&rsquo;s off-limits?</h2>
+    <p class="lead">This shapes your final score; the rest just tells us what to leave out.</p>
+    <h3>How do you want to grow your wealth with us?</h3>
+    <p class="ob-fine">Pick the pace that fits — it maps to your strategy and your policy statement.</p>
+    <div class="ob-chips" data-chip="goal"><button type="button" data-v="1">Preserve capital</button><button type="button" data-v="2">Steady growth</button><button type="button" data-v="3">Build wealth</button><button type="button" data-v="4">Max growth</button></div>
+    <form class="ob-form" id="f-restr" novalidate>
+      <label class="ob-full"><span>Restricted stocks <em>Optional</em></span><input name="stocks"><small>Employer-restricted tickers we should never touch. Comma-separated.</small></label>
+      <div class="ob-full ob-field"><span>Sectors to avoid <em>Optional</em></span><small>A hard filter — we&rsquo;ll keep these out of your portfolio entirely.</small><div class="ob-chips ob-multi" data-chip="sectors"><button type="button" data-v="Tobacco">Tobacco</button><button type="button" data-v="Alcohol">Alcohol</button><button type="button" data-v="Gambling">Gambling</button><button type="button" data-v="Weapons &amp; Defence">Weapons &amp; Defence</button><button type="button" data-v="Adult Content">Adult Content</button><button type="button" data-v="Fossil Fuels">Fossil Fuels</button><button type="button" data-v="Animal Testing">Animal Testing</button></div></div>
+      <label class="ob-full"><span>Something else? <em>Optional</em></span><input name="other_sector"><small>Any other sector you want us to leave out.</small></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Complete profile &rarr;</button>
+    </form>
   </div>
 
   <div class="ob-step" data-step="kyc">
@@ -195,6 +223,6 @@
 <footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
   <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Investment Advisors, SEBI RIA No. INA200013798, a unit of Flameback Capital Private Limited. Your final risk profile and the service we recommend are agreed with an adviser. Investment in securities markets is subject to market risks.</p>
 </div></footer>
-<script src="../assets/onboard.js?v=1796497688"></script>
+<script src="../assets/onboard.js?v=1796498590"></script>
 </body>
 </html>

@@ -54,3 +54,17 @@
   .ob-form{grid-template-columns:minmax(0,1fr)}
   .ob-form .btn{width:100%;justify-content:center}
 }
+
+/* Full risk profile: chips, field notes, Why we ask */
+.ob-step h3{font-size:19px;margin-top:6px}
+.ob-form small,.ob-field small{font-size:12.5px;font-weight:400;line-height:1.45;color:var(--muted)}
+.ob-form em,.ob-field em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.ob-field{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:500;color:var(--body)}
+.ob-chips{display:flex;flex-wrap:wrap;gap:8px;max-width:620px}
+.ob-chips button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--navy);font:500 14px var(--sans);cursor:pointer}
+.ob-chips button:hover{border-color:var(--brick)}
+.ob-chips button[aria-pressed="true"]{background:var(--brick);border-color:var(--brick);color:#fff}
+.ob-rate{margin:0;font-size:14px;color:var(--body)} .ob-rate strong{font-family:var(--head);font-size:20px;color:var(--navy);margin-left:8px}
+.ob-why{max-width:620px;font-size:14px;color:var(--body)}
+.ob-why summary{cursor:pointer;color:var(--brick);font-weight:500}
+.ob-why p{margin:8px 0 0;line-height:1.6}
