@@ -21,3 +21,5 @@ The last choice is remembered in the browser (localStorage `fb-door`).
 Design language: the paper site (`newsite.flameback.com/claudepaper`): paper texture, navy `#1B2A4A`,
 brick `#A83F32`, Archivo headings, Inter body, EB Garamond lead text, Caveat handwritten notes.
 SMA is left out for now.
+
+Door icons: `assets/img/india.svg` is traced from @svg-maps/india (CC BY 4.0), which follows India's official boundary; `assets/img/globe.svg` is Natural Earth land (via world-atlas) in an orthographic view.
