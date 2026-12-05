@@ -4,13 +4,14 @@
 .ob-hero{display:flex;align-items:flex-end;gap:32px;padding-bottom:36px;border-bottom:1.5px dashed var(--line)}
 .ob-hero>div{display:flex;flex-direction:column;gap:18px}
 .ob-bird{width:150px;height:auto;flex:0 0 auto}
-.ob-paths{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:start}
+.ob-paths{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:stretch}
 .ob-path{display:flex;flex-direction:column;gap:14px;padding:28px 26px;border-radius:2px;background:var(--panel) url(paper-card.png) repeat;background-size:512px 512px;box-shadow:var(--card-shadow)}
 .ob-path p{margin:0;font-size:15.5px;line-height:1.6;color:var(--body)}
-.ob-primary{border-top:3px solid var(--brick);transform:rotate(-.4deg)}
-.ob-path:not(.ob-primary){transform:rotate(.4deg);margin-top:18px}
-.ob-tag{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
-.ob-tag-quiet{color:var(--muted)}
+.ob-primary{border-top:3px solid var(--brick)}
+.ob-path:not(.ob-primary){border-top:3px solid var(--line)}
+.ob-path .ob-actions{margin-top:auto;padding-top:8px}
+.ob-path .ob-tag,.ob-tag{margin:0;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.ob-path .ob-tag-quiet{color:var(--muted)}
 .ob-ticks{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--navy)}
 .ob-ticks li::before{content:"\2713";font-family:var(--hand);font-size:22px;color:var(--brick);margin-right:10px}
 .ob-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:8px}
@@ -50,7 +51,6 @@
   .ob-hero{align-items:flex-start;flex-direction:column-reverse;gap:8px}
   .ob-bird{width:96px;align-self:flex-end;margin-top:-8px}
   .ob-paths{grid-template-columns:minmax(0,1fr)}
-  .ob-path:not(.ob-primary){margin-top:0}
   .ob-form{grid-template-columns:minmax(0,1fr)}
   .ob-form .btn{width:100%;justify-content:center}
 }
