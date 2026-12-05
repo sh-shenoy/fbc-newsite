@@ -24,3 +24,5 @@ brick `#A83F32`, Archivo headings, Inter body, EB Garamond lead text, Caveat han
 SMA is left out for now.
 
 Door icons: `assets/img/india.svg` is traced from @svg-maps/india (CC BY 4.0), which follows India's official boundary; `assets/img/globe.svg` is Natural Earth land (via world-atlas) in an orthographic view.
+
+After changing a file in `assets/`, bump the `?v=` number on its links (all `index.html` files) so browsers load the new copy.

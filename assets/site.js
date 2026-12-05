@@ -449,7 +449,7 @@
 })();
 /* One place for the button links: config.js sets FB_LINKS, and every button with a data-cta key (or the header button) reads it. */
 (function () {
-  var L = window.FB_LINKS || {}, s = document.querySelector('script[src$="assets/site.js"]'), root = s ? s.getAttribute('src').replace('assets/site.js', '') : '';
+  var L = window.FB_LINKS || {}, s = document.querySelector('script[src*="assets/site.js"]'), root = s ? s.getAttribute('src').replace(/assets\/site\.js.*$/, '') : '';
   function abs(u) { return /^(https?:|mailto:|tel:)/.test(u); }
   [].forEach.call(document.querySelectorAll('[data-cta],[data-book]'), function (a) {
     var k = a.getAttribute('data-cta') || 'book', v = L[k]; if (!v) return;
