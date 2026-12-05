@@ -2,6 +2,6 @@
 window.FB_LINKS={
   book:"#talk",
   whatsapp:"https://wa.me/+919606200921",
-  login:"https://newsite.flameback.com/claudepaper/login/",
+  login:"https://www.flamebackcapital.com/app/login",
   portal:"https://www.flamebackcapital.com/app/login"
 };

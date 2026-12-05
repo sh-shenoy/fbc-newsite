@@ -106,10 +106,33 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
   .wrap{padding:0 20px}
   .logo img{width:132px}
   .hdr nav{gap:14px}
-  .hdr nav .hide-sm{display:none}
+  .hdr nav .hide-sm{display:inline}
   .hero{padding:44px 0 56px;gap:28px}
   .hero-art img{max-width:260px}
   .band{padding:56px 0}
   .doors{grid-template-columns:minmax(0,1fr)}
   .talk-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Who we are menu */
+.dd{position:relative}
+.dd>a{display:block;padding:12px 0;text-decoration:none}
+.dd-menu{display:none;position:absolute;left:-16px;top:100%;min-width:220px;background:#FFFCF6;border:1px solid var(--line);border-radius:3px;box-shadow:0 10px 22px -12px rgba(70,50,20,.35);padding:8px 0;z-index:70}
+.dd-menu a{display:block;padding:9px 16px;text-decoration:none;font-size:14px}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+@media (max-width:640px){.dd-menu{display:none!important}}
+
+/* Header on tablets and phones: the menu becomes a scrollable row under the logo */
+@media (max-width:900px){
+  .hdr .wrap{flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:8px}
+  .hdr nav{flex-basis:100%;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .hdr nav::-webkit-scrollbar{display:none}
+  .hdr nav .hide-sm{display:inline}
+  .hdr nav .btn-line{padding:8px 14px}
+  .dd-menu{display:none!important}
+}
+@media (max-width:900px){
+  .hdr .wrap{position:relative}
+  .hdr nav{gap:16px;font-size:14px}
+  .hdr nav .btn-line{position:absolute;right:20px;top:10px}
 }
