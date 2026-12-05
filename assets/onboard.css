@@ -68,3 +68,15 @@
 .ob-why{max-width:620px;font-size:14px;color:var(--body)}
 .ob-why summary{cursor:pointer;color:var(--brick);font-weight:500}
 .ob-why p{margin:8px 0 0;line-height:1.6}
+
+/* Flameback USA flow */
+.ob-form select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--navy);font:400 15px var(--sans)}
+.ob-check{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:14px!important;line-height:1.5}
+.ob-check input{width:18px!important;height:18px;margin-top:2px;accent-color:var(--brick);flex:0 0 auto}
+.ob-cert{font-size:14.5px;font-weight:400;line-height:1.55;color:var(--navy)}
+.ob-bullets{list-style:disc}
+.ob-docs{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15.5px}
+.ob-docs a{color:var(--brick)}
+.ob-disclaim{padding:16px 18px;border-left:3px solid var(--brick);background:var(--panel)} .ob-disclaim p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--body)}
+.ob-body{max-width:640px;margin:0;font-size:15.5px;line-height:1.7;color:var(--body)}
+.ob-meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden} .ob-meter span{display:block;height:100%;background:var(--brick)}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · Flameback USA</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css?v=1796497265">
+<link rel="stylesheet" href="../../assets/home.css?v=1796497265">
+<link rel="stylesheet" href="../../assets/onboard.css?v=1796499432">
+<script src="../../assets/config.js?v=1796497265"></script>
+</head>
+<body>
+<div class="strip">Design preview. Not live. Nothing you type here is sent or saved.</div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="../../"><img src="../../assets/img/flameback-logo.svg" alt="Flameback" width="160" height="39"></a>
+  <nav>
+    <div class="dd"><a href="../../who-we-are/">Who we are</a><div class="dd-menu"><a href="../../who-we-are/">Investment philosophy</a><a href="../../who-we-are/strategy-rd/">Strategy R&amp;D</a><a href="../../who-we-are/team/">People</a></div></div>
+    <a class="hide-sm" href="../../#doors">Ways to invest</a>
+    <a class="hide-sm" href="../../footnotes/">Footnotes</a>
+    <a class="hide-sm" href="../../tools/">Tools</a>
+    <a class="hide-sm" href="https://www.flamebackcapital.com/app/login">Log in</a>
+    <a class="hide-sm" href="../../#talk">Talk to us</a>
+    <a class="btn-line" href="../../get-started/">Get started</a>
+  </nav>
+</div></header>
+
+<main class="wrap ob">
+
+<section class="ob-screen" data-screen="start">
+  <div class="ob-hero">
+    <img class="ob-bird" src="../../assets/img/tree-flameback.png" alt="" width="1167" height="1434">
+    <div>
+      <p class="eyebrow">Flameback USA</p>
+      <h1>Let&rsquo;s get you started.</h1>
+      <p class="lead">Your account is opened at Interactive Brokers, in your own name. We build and manage your US portfolio in it.</p>
+    </div>
+  </div>
+  <div class="ob-paths">
+    <article class="ob-path ob-primary">
+      <p class="ob-tag">Recommended</p>
+      <h2>Schedule a call.</h2>
+      <p>Speak with our team. We understand what you want from your money and take you through the whole process, from opening your account to investing it.</p>
+      <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Schedule a call</a></div>
+    </article>
+    <article class="ob-path">
+      <p class="ob-tag ob-tag-quiet">About 10 minutes</p>
+      <h2>Start investing.</h2>
+      <p>Open your account online: your details, a short risk survey, your recommended portfolio, and your Interactive Brokers application.</p>
+      <div class="ob-actions"><button class="btn-line ob-go" type="button" data-next="name">Start</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="ob-screen" data-screen="flow" hidden>
+  <div class="ob-top">
+    <button class="link ob-back" type="button">&larr; Back</button>
+    <span class="ob-count" id="ob-count"></span>
+  </div>
+  <div class="ob-bar"><span id="ob-bar"></span></div>
+
+  <div class="ob-step" data-step="name">
+    <p class="eyebrow">General information</p>
+    <h2>What&rsquo;s your name?</h2>
+    <form class="ob-form" id="f-name" novalidate>
+      <label>Salutation<select name="salutation" required><option value="">Select</option><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option></select></label>
+      <label class="ob-full">First name<input name="first" autocomplete="given-name" required></label>
+      <label class="ob-full"><span>Middle name <em>Optional</em></span><input name="middle" autocomplete="additional-name"></label>
+      <label class="ob-full">Last name<input name="last" autocomplete="family-name" required></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="born">
+    <p class="eyebrow">General information</p>
+    <h2>Where and when were you born?</h2>
+    <form class="ob-form" id="f-born" novalidate>
+      <label class="ob-full">Date of birth<input name="dob" type="date" required></label>
+      <label class="ob-full">Country of birth<select name="cob" required><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Singapore</option><option>Canada</option><option>Australia</option><option>India</option><option>Other</option></select></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="marital">
+    <p class="eyebrow">General information</p>
+    <h2>Marital status</h2>
+<div class="ob-opts" data-q="marital"><button type="button" data-v="single"><strong>Single</strong></button><button type="button" data-v="married"><strong>Married</strong></button><button type="button" data-v="divorced"><strong>Divorced</strong></button><button type="button" data-v="widowed"><strong>Widowed</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="dependants">
+    <p class="eyebrow">General information</p>
+    <h2>Number of dependents</h2>
+<div class="ob-opts" data-q="dependants"><button type="button" data-v="0"><strong>0</strong></button><button type="button" data-v="1"><strong>1</strong></button><button type="button" data-v="2"><strong>2</strong></button><button type="button" data-v="3"><strong>3</strong></button><button type="button" data-v="4"><strong>4+</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="contact">
+    <p class="eyebrow">Contact information</p>
+    <h2>How do we reach you?</h2>
+    <form class="ob-form" id="f-contact" novalidate>
+      <label class="ob-full">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone type<select name="ptype" required><option value="">Select</option><option>Mobile</option><option>Home</option><option>Work</option></select></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 010 0000" required></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="address">
+    <p class="eyebrow">Contact information</p>
+    <h2>Your address</h2>
+    <form class="ob-form" id="f-address" novalidate>
+      <label class="ob-full">Address line one<input name="line1" autocomplete="address-line1" required></label>
+      <label class="ob-full"><span>Address line two <em>Optional</em></span><input name="line2" autocomplete="address-line2"></label>
+      <label>City<input name="city" autocomplete="address-level2" required></label>
+      <label>Country<select name="country" required><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Singapore</option><option>Canada</option><option>Australia</option><option>India</option><option>Other</option></select></label>
+      <label>State / region<input name="state" autocomplete="address-level1"></label>
+      <label>Postal code<input name="postal" autocomplete="postal-code" required></label>
+      <label class="ob-full ob-check"><input type="checkbox" name="mailing"> I have a different mailing address</label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="tax">
+    <p class="eyebrow">Tax residency</p>
+    <h2>Where are you resident for tax?</h2>
+    <p class="lead">Add every country where you pay tax. An adviser helps you add more than one.</p>
+    <form class="ob-form" id="f-tax" novalidate>
+      <label>Country<select name="tcountry" required><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Singapore</option><option>Canada</option><option>Australia</option><option>India</option><option>Other</option></select></label>
+      <label>Tax ID number<input name="tin" required><small>Your SSN or ITIN in the US, or your country&rsquo;s tax number (PAN in India).</small></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="broker">
+    <p class="eyebrow">Your brokerage account</p>
+    <h2>Your account will be held at Interactive Brokers.</h2>
+    <ul class="ob-list ob-bullets">
+      <li>We will help you open a new account.</li>
+      <li>At present, we can only open accounts through Interactive Brokers.</li>
+      <li>The account you open through our platform will hold the cash, and ETFs that we select and trade for your account.</li>
+      <li>The account is opened in your name and you remain its owner. You will grant Flameback Capital USA, Inc. discretionary authority to buy and sell securities in the account without seeking your consent for each transaction. You may place reasonable written restrictions on that authority and you may terminate it.</li>
+      <li>We do not pool client assets; each account is managed separately.</li>
+    </ul>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="acct">
+    <p class="eyebrow">Account type</p>
+    <h2>Select an account type</h2>
+<div class="ob-opts" data-q="acct"><button type="button" data-v="individual"><strong>Individual account</strong><span>In your own name</span></button><button type="button" data-v="joint" data-go="adviser"><strong>Joint account</strong><span>With your spouse or another person</span></button><button type="button" data-v="entity" data-go="adviser"><strong>Non-individual account</strong><span>A company, trust or other entity</span></button></div>
+  </div>
+
+  <div class="ob-step" data-step="employment">
+    <p class="eyebrow">Employment details</p>
+    <h2>Employment type</h2>
+<div class="ob-opts" data-q="employment"><button type="button" data-v="employed"><strong>Employed</strong></button><button type="button" data-v="self"><strong>Self-employed</strong></button><button type="button" data-v="retired"><strong>Retired</strong></button><button type="button" data-v="student"><strong>Student</strong></button><button type="button" data-v="none"><strong>Not employed</strong></button></div>
+  </div>
+
+  <div class="ob-step" data-step="certs">
+    <p class="eyebrow">Certifications</p>
+    <h2>Under penalties of perjury, I certify that:</h2>
+    <form class="ob-form" id="f-certs" novalidate>
+      <div class="ob-full ob-field"><span class="ob-cert">The number shown on this form is my correct taxpayer identification number (or I am waiting for a number to be issued to me).</span><div class="ob-chips" data-chip="c_tin" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="ob-full ob-field"><span class="ob-cert">I am not subject to backup withholding because: (a) I am exempt from backup withholding, or (b) I have not been notified by the Internal Revenue Service (IRS) that I am subject to backup withholding as a result of a failure to report all interest or dividends, or (c) the IRS has notified me that I am no longer subject to backup withholding.</span><div class="ob-chips" data-chip="c_backup" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="ob-full ob-field"><span class="ob-cert">I am a U.S. citizen or other U.S. person.</span><div class="ob-chips" data-chip="c_us" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="ob-full ob-field"><span class="ob-cert">The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA reporting is correct.</span><div class="ob-chips" data-chip="c_fatca" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <p class="ob-full ob-fine">The Internal Revenue Service (IRS) does not require your consent to any provision of this document other than the certifications required to avoid backup withholding.</p>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="invest">
+    <p class="eyebrow">IBKR information</p>
+    <h2>How much would you like to invest?</h2>
+    <p class="lead">Interactive Brokers asks for this to open your account. Flameback does not use it for any other purpose.</p>
+    <form class="ob-form" id="f-invest" novalidate>
+      <label class="ob-full">Initial investment (USD)<span class="ob-pre ob-usd"><span>$</span><input name="initial" inputmode="numeric" required></span><small>The minimum is $10,000.</small></label>
+      <label class="ob-full"><span>Recurring investment (USD) <em>Optional</em></span><span class="ob-pre ob-usd"><span>$</span><input name="recurring" inputmode="numeric"></span></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="money">
+    <p class="eyebrow">IBKR information</p>
+    <h2>Your financial information</h2>
+    <form class="ob-form" id="f-money" novalidate>
+      <label class="ob-full">Annual net income (USD)<span class="ob-pre ob-usd"><span>$</span><input name="income" inputmode="numeric" required></span></label>
+      <label class="ob-full">Liquid net worth (USD)<span class="ob-pre ob-usd"><span>$</span><input name="liquid" inputmode="numeric" required></span></label>
+      <label class="ob-full">Total net worth (USD)<span class="ob-pre ob-usd"><span>$</span><input name="networth" inputmode="numeric" required></span></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="traded">
+    <p class="eyebrow">IBKR information</p>
+    <h2>Which of these have you traded?</h2>
+    <p class="lead">Tick all that apply. Leave them blank if none.</p>
+    <div class="ob-chips ob-multi" data-chip="traded"><button type="button" data-v="stocks">Stocks</button><button type="button" data-v="bonds">Bonds</button><button type="button" data-v="options">Options</button><button type="button" data-v="futures">Futures</button><button type="button" data-v="forex">Forex</button><button type="button" data-v="margin">Margin</button></div>
+    <p class="ob-fine">Flameback Capital USA, Inc. does not trade individual equities, options, futures, forwards, foreign exchange or other derivatives, and does not use margin or leverage at the account level.</p>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="wealth">
+    <p class="eyebrow">IBKR information</p>
+    <h2>Source of wealth</h2>
+    <p class="lead">Tick all that apply.</p>
+    <form class="ob-form" id="f-wealth" novalidate>
+      <div class="ob-full ob-field"><span>Where does your wealth come from?</span><div class="ob-chips ob-multi" data-chip="wealth" data-required><button type="button" data-v="employment">Income from employment</button><button type="button" data-v="business">Business</button><button type="button" data-v="savings">Savings</button><button type="button" data-v="investments">Investments</button><button type="button" data-v="inheritance">Inheritance or gift</button><button type="button" data-v="property">Property</button><button type="button" data-v="pension">Pension</button></div></div>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="regulatory">
+    <p class="eyebrow">IBKR information</p>
+    <h2>Regulatory information</h2>
+    <form class="ob-form" id="f-reg" novalidate>
+      <div class="ob-full ob-field"><span class="ob-cert">Are you an employee of a publicly traded company?</span><div class="ob-chips" data-chip="r_employee" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="ob-full ob-field"><span class="ob-cert">Do you have control over any publicly traded company?</span><div class="ob-chips" data-chip="r_control" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <div class="ob-full ob-field"><span class="ob-cert">Are you affiliated with any broker dealer?</span><div class="ob-chips" data-chip="r_broker" data-required><button type="button" data-v="yes">Yes</button><button type="button" data-v="no">No</button></div></div>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="q1">
+    <p class="eyebrow">Risk survey</p>
+    <h2>When are you likely to need this money?</h2>
+    <p class="lead">Answer the following to help us gauge your risk tolerance and investment goals.</p>
+<div class="ob-opts" data-q="horizon"><button type="button" data-v="1"><strong>Within 3 years</strong><span>It is set aside for something soon.</span></button><button type="button" data-v="2"><strong>3 to 7 years</strong><span>A medium-term goal.</span></button><button type="button" data-v="3"><strong>7 to 15 years</strong><span>A long runway to compound.</span></button><button type="button" data-v="4"><strong>15 years or more</strong><span>I am in no hurry at all.</span></button></div>
+  </div>
+
+  <div class="ob-step" data-step="q2">
+    <p class="eyebrow">Risk survey</p>
+    <h2>The market falls 30%. What do you do?</h2>
+    <p class="lead">Tell us how you would actually behave, not how you would like to.</p>
+<div class="ob-opts" data-q="drop"><button type="button" data-v="1"><strong>Sell everything</strong><span>I cannot watch it fall.</span></button><button type="button" data-v="2"><strong>Sell some</strong><span>Trim the risk and wait it out.</span></button><button type="button" data-v="3"><strong>Hold and wait</strong><span>Downturns pass. I sit tight.</span></button><button type="button" data-v="4"><strong>Invest more</strong><span>Lower prices are a chance to buy.</span></button></div>
+  </div>
+
+  <div class="ob-step" data-step="q3">
+    <p class="eyebrow">Risk survey</p>
+    <h2>Which portfolio would you pick?</h2>
+    <p class="lead">Each one swings differently in a year. Go with your gut.</p>
+<div class="ob-opts" data-q="pick"><button type="button" data-v="1"><strong>Steady</strong><span>Average +8% &middot; best +12% &middot; worst &minus;8%</span></button><button type="button" data-v="2"><strong>Growth</strong><span>Average +12% &middot; best +22% &middot; worst &minus;30%</span></button><button type="button" data-v="3"><strong>Aggressive</strong><span>Average +18% &middot; best +30% &middot; worst &minus;45%</span></button><button type="button" data-v="4"><strong>High-octane</strong><span>Average +22% &middot; best +35% &middot; worst &minus;50%</span></button></div>
+    <p class="ob-fine">Illustrative ranges, not a forecast or a promise of returns.</p>
+  </div>
+
+  <div class="ob-step" data-step="q4">
+    <p class="eyebrow">Risk survey</p>
+    <h2>How experienced an investor are you?</h2>
+<div class="ob-opts" data-q="exp"><button type="button" data-v="1"><strong>New to it</strong><span>Mostly savings and deposits so far.</span></button><button type="button" data-v="2"><strong>A little</strong><span>Index funds and some stocks.</span></button><button type="button" data-v="3"><strong>Fairly seasoned</strong><span>Stocks, bonds, real estate.</span></button><button type="button" data-v="4"><strong>Very experienced</strong><span>Options, private funds and more.</span></button></div>
+  </div>
+
+  <div class="ob-step" data-step="q5">
+    <p class="eyebrow">Risk survey</p>
+    <h2>What matters most to you?</h2>
+<div class="ob-opts" data-q="goal"><button type="button" data-v="1"><strong>Protect what I have</strong><span>Keep my capital safe above all.</span></button><button type="button" data-v="2"><strong>Steady growth</strong><span>Grow gently, without big drops.</span></button><button type="button" data-v="3"><strong>Build real wealth</strong><span>Some swing for more upside.</span></button><button type="button" data-v="4"><strong>Maximise growth</strong><span>The highest return on offer.</span></button></div>
+  </div>
+
+  <div class="ob-step" data-step="score">
+    <p class="eyebrow">Risk survey</p>
+    <h2>Risk profile complete</h2>
+    <p class="lead">Thank you for completing the risk profile questions and answers.</p>
+    <div class="ob-result">
+      <p class="ob-tag">Risk score</p>
+      <p class="ob-profile" id="us-score"></p>
+      <div class="ob-meter"><span id="us-meter"></span></div>
+      <p id="us-profile"></p>
+    </div>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button><button class="link" type="button" data-next="q1">Retake risk profile</button></div>
+  </div>
+
+  <div class="ob-step" data-step="adv">
+    <p class="eyebrow">ADV delivery confirmation</p>
+    <h2>Please review our ADV forms.</h2>
+    <p class="lead">Please download and review the following ADV forms before confirming delivery.</p>
+    <form class="ob-form" id="f-adv" novalidate>
+      <ul class="ob-full ob-docs"><li><a href="https://us.flamebackcapital.com/static/downloads/adv-2a.pdf" target="_blank" rel="noopener">ADV Form 2A (Firm Brochure)</a></li><li><a href="https://us.flamebackcapital.com/static/downloads/adv-2b.pdf" target="_blank" rel="noopener">ADV Form 2B (Brochure Supplement)</a></li><li><a href="https://us.flamebackcapital.com/static/downloads/adv-3.pdf" target="_blank" rel="noopener">Form CRS (Client Relationship Summary)</a></li><li><a href="https://us.flamebackcapital.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li></ul>
+      <label class="ob-full ob-check"><input type="checkbox" name="ok" required> I confirm that I have downloaded the ADV forms listed above.</label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="rec">
+    <p class="eyebrow">Recommendation</p>
+    <h2><span id="rec-name">Your recommended portfolio</span></h2>
+    <p class="lead">In the app, this screen shows the portfolio&rsquo;s backtest, estimated growth and ETF allocation.</p>
+    <form class="ob-form" id="f-rec" novalidate>
+      <p class="ob-full" id="rec-text"></p>
+      <div class="ob-full ob-disclaim"><p class="ob-tag">Hypothetical performance disclaimer</p><p>Hypothetical performance results have inherent limitations. No representation is being made that any account will or is likely to achieve profits or losses similar to those shown. Back-tested performance is provided for informational purposes only. Actual investors may experience different results from the hypothetical results shown.</p></div>
+      <label class="ob-full ob-check"><input type="checkbox" name="ok" required> I have read and understood the full disclaimer</label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="auth">
+    <p class="eyebrow">Discretionary authorization</p>
+    <h2>Discretionary execution</h2>
+    <p class="lead">Review and accept the discretionary trading authority you are granting Flameback Capital USA, Inc.</p>
+    <p class="ob-body">Flameback Capital USA, Inc. has the ongoing authorization to execute automated investment trades and rebalance portfolios without seeking prior client consent for each individual transaction. Discretionary authority permits our firm to determine the specific securities to be bought or sold, the quantities, and the timing of execution in accordance with the client&rsquo;s agreed-upon investment strategy and risk profile. Clients may place reasonable restrictions or limitations on this authority in writing. This authorization remains in effect until the Investment Management Agreement is terminated. You may terminate the Agreement at any time on written notice, as provided in the Agreement and in Item 4 of our Form ADV Part 2A.</p>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>I agree &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="done">
+    <p class="eyebrow">Broker application</p>
+    <h2>Your Interactive Brokers application</h2>
+    <div class="ob-result"><p>In the live app, your application to open an Interactive Brokers account is submitted here, and we let you know when it is ready. This is a design preview, so nothing was sent.</p></div>
+    <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Schedule a call</a><a class="link" href="../../usa/">Back to Flameback USA</a></div>
+  </div>
+
+  <div class="ob-step" data-step="adviser" data-side>
+    <p class="eyebrow">Let us help</p>
+    <h2>An adviser will set this up with you.</h2>
+    <p class="lead">Joint and non-individual accounts need a few extra documents. It is quicker if we do it together.</p>
+    <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Schedule a call</a></div>
+  </div>
+
+  <aside class="ob-help">Prefer help? <a href="https://argus.flameback.com/#/book">Schedule a call</a> or email <a href="mailto:us.support@flamebackcapital.com">us.support@flamebackcapital.com</a>.</aside>
+</section>
+
+</main>
+
+<footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
+  <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Capital USA, Inc. is registered as an investment adviser with the U.S. Securities and Exchange Commission. Registration does not imply a certain level of skill or training. Investing involves risk, including the loss of principal.</p>
+</div></footer>
+<script src="../../assets/onboard-us.js?v=1796499432"></script>
+</body>
+</html>
