@@ -3,7 +3,10 @@
 Static site, no build step. Open `index.html` or serve the folder.
 
 - **Home**: hero, how we invest, Talk to us.
-- **Doors** (`#doors`): two questions lead to the right product site.
+- **Doors** (`#doors`): two questions (India map / globe, then ₹ / $) lead to the right product page.
+- **Product pages**: `advisory/`, `pms/`, `global/`, `qx/` (ported from the paper site), `usa/` (new). Each will move to its own subdomain later.
+- Shared paper styles and script: `assets/site.css`, `assets/site.js` (from the paper site); home and doors: `assets/home.css`, `assets/doors.js`; button links: `assets/config.js`.
+- Live: https://sh-shenoy.github.io/fbc-newsite/ (GitHub Pages from `main`).
 
 | Based in | Invest in | Shows |
 |---|---|---|
