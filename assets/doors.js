@@ -6,32 +6,27 @@
   var PRODUCTS = {
     advisory: {
       tag: 'Advisory', title: 'We recommend, you approve.',
-      text: 'We recommend your portfolio and every change to it. You approve each trade in your own broker account.',
-      facts: [['Minimum', '₹10 lakh'], ['Your account', 'With your own broker']],
+      text: 'Start from \u20B910 lakh. We recommend your portfolio and every change to it, and you approve each trade in your own broker account.',
       url: 'advisory/', site: 'advisory.flameback.com'
     },
     pms: {
       tag: 'Portfolio Management Service', title: 'We manage it for you.',
-      text: 'We manage your portfolio by tested rules, in an account that stays in your name with an independent custodian.',
-      facts: [['Minimum', '₹50 lakh'], ['Management', 'Discretionary']],
+      text: 'Start from \u20B950 lakh. We manage your portfolio by tested rules, at our discretion, in an account that stays in your name with an independent custodian.',
       url: 'pms/', site: 'pms.flameback.com'
     },
     qx: {
       tag: 'QX India', title: 'Returns that do not depend only on the market going up.',
-      text: 'Our absolute return funds for qualified investors run many rules-based strategies together: long-short, market-neutral and derivatives.',
-      facts: [['Minimum', '₹1 crore'], ['For', 'Qualified investors']],
+      text: 'Start from \u20B91 crore. Our absolute return funds for qualified investors run many rules-based strategies together: long-short, market-neutral and derivatives.',
       url: 'qx/', site: 'qx.flameback.com'
     },
     global: {
       tag: 'Global investing', title: 'Own the world’s businesses from India.',
-      text: 'We build and manage a US portfolio for you in your own Interactive Brokers (IBKR) account. You send money under the Liberalised Remittance Scheme (LRS).',
-      facts: [['Your account', 'Interactive Brokers'], ['Money sent via', 'LRS']],
+      text: 'We build and manage a US portfolio for you in your own Interactive Brokers account. You send the money from India under the Liberalised Remittance Scheme (LRS).',
       url: 'global/', site: 'global.flameback.com'
     },
     usa: {
       tag: 'Flameback USA', title: 'Invest in the US, wherever you live.',
-      text: 'We build and manage a US portfolio for you in your own Interactive Brokers (IBKR) account, by the same rules we use in India.',
-      facts: [['Your account', 'Interactive Brokers'], ['For', 'Investors outside India']],
+      text: 'For investors who live outside India. We build and manage a US portfolio for you in your own Interactive Brokers account, by the same rules that we use in India.',
       url: 'usa/', site: 'flamebackusa.com'
     }
   };
@@ -69,9 +64,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function card(p) {
-    var facts = p.facts.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('');
     return '<article class="card"><p class="tag">' + esc(p.tag) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
-      '<dl>' + facts + '</dl>' +
       '<div class="go"><a class="btn" href="' + esc(p.url) + '">Explore' + ARROW + '</a><span class="site">' + esc(p.site) + '</span></div></article>';
   }
 
