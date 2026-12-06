@@ -1,7 +1,7 @@
 // Get started: adviser first. The do-it-yourself flow asks the app's full risk profile (flameback-site),
 // keeps answers in memory only, and sends or saves nothing.
 (function () {
-  var ORDER = ['who', 'you', 'age', 'money', 'worth', 'dependants', 'home', 'streams', 'security', 'outlook', 'family', 'drop', 'pick', 'experience', 'goal', 'restrictions', 'kyc', 'done'];
+  var ORDER = ['who', 'you', 'age', 'money', 'worth', 'dependants', 'home', 'streams', 'security', 'outlook', 'family', 'drop', 'pick', 'experience', 'goal', 'restrictions', 'rec', 'kyc', 'agreement', 'plan', 'payment', 'brokers', 'deploy', 'done'];
   var PRODUCTS = { advisory: 'Advisory', pms: 'Portfolio Management Service', qx: 'QX India', global: 'Global investing', usa: 'Flameback USA' };
   var key = new URLSearchParams(location.search).get('product'), product = PRODUCTS[key] || '';
 
@@ -27,11 +27,14 @@
     $('#ob-bar').style.width = (step === 'done' ? 100 : Math.max(0, i) / n * 100) + '%';
     $('.ob-back').hidden = step === 'done';
     if (step === 'kyc' && answers.dob) { var d = $('#f-kyc [name=dob]'); if (!d.value) d.value = answers.dob; }
-    if (step === 'done') result();
+    if (step === 'rec') result();
+    if (step === 'payment') fees();
+    if (step === 'deploy') { $('#deploy-name').textContent = answers.strategy; $('#deploy-broker').textContent = 'Placed through your ' + answers.broker + ' account.'; }
     window.scrollTo(0, 0);
   }
   function next(from) { show(ORDER[ORDER.indexOf(from) + 1]); }
 
+  $$('[data-cont]').forEach(function (b) { if (b.hasAttribute('data-cont') && !b.getAttribute('data-cont')) b.addEventListener('click', function () { next(b.closest('.ob-step').getAttribute('data-step')); }); });
   $$('[data-next]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-next')); }); });
   $('.ob-back').addEventListener('click', function () {
     history.pop();
@@ -136,6 +139,51 @@
     err(f, ''); next('kyc');
   });
 
+  // After KYC: agreement, plan, payment, broker, deploy. Nothing is signed, paid or sent.
+  function ticked(f) { return $('[name=ok]', f).checked; }
+  $('#f-agree').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target;
+    if (!ticked(f)) return err(f, 'Please tick the box to sign the agreement.');
+    err(f, ''); next('agreement');
+  });
+
+  $$('.ob-plan').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.ob-plan').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      answers.plan = b; $('#plan-err').textContent = '';
+    });
+  });
+  $('#plan-go').addEventListener('click', function () {
+    if (!answers.plan) { $('#plan-err').textContent = 'Please choose a plan.'; return; }
+    next('plan');
+  });
+
+  function money(n) { return n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fees() {
+    var b = answers.plan, disc = answers.discount || 0, base = 10000 - disc, tax = base * 0.09;
+    $('#fee-disc').textContent = money(disc);
+    $('#fee-sgst').textContent = money(tax); $('#fee-cgst').textContent = money(tax);
+    $('#fee-total').textContent = money(base + 2 * tax);
+    $('#fee-rate').textContent = b.getAttribute('data-rate');
+    $('#fee-plan').textContent = b.getAttribute('data-name');
+  }
+  $('#code-apply').addEventListener('click', function () {
+    var c = $('#f-pay [name=code]').value.trim();
+    $('#code-msg').textContent = c ? 'Codes are checked in the live app. This preview applies no discount.' : 'Please enter a code first.';
+  });
+  $('#f-pay').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target, g = f.gst.value.trim().toUpperCase();
+    if (g && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(g)) return err(f, 'A GST number has 15 characters, like 29ABCDE1234F1Z5.');
+    err(f, ''); next('payment');
+  });
+
+  $('#f-deploy').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target;
+    if (num(f.amount) < 1000000) return err(f, 'The minimum for Advisory is ₹10 lakh.');
+    err(f, ''); next('deploy');
+  });
+  $('#f-deploy [name=amount]').addEventListener('input', function (e) { var n = num(e.target); e.target.value = n ? n.toLocaleString('en-IN') : ''; });
+
   // Indicative score: each answer on a 1-4 scale, averaged. The adviser agrees the final profile.
   function result() {
     var s = [];
@@ -152,8 +200,12 @@
       : avg < 2.6 ? ['Moderate', 'You want steady growth and can live with some ups and downs.']
       : avg < 3.3 ? ['Growth', 'You are investing for the long term and can ride out a fall.']
       : ['Aggressive', 'You are after growth and are comfortable with large swings.'];
-    $('#done-title').textContent = 'Thank you' + (answers.first ? ', ' + answers.first : '') + '.';
+    // The app's strategies are grouped by risk level; link to the matching list.
+    var lvl = { Conservative: ['MODERATELY_LOW', 'moderately low'], Moderate: ['MODERATE', 'moderate'], Growth: ['MODERATELY_HIGH', 'moderately high'], Aggressive: ['HIGH', 'high'] }[p[0]];
+    answers.strategy = 'A Flameback ' + lvl[1] + '-risk strategy';
+    $('#rec-title').textContent = (answers.first ? answers.first + ', h' : 'H') + 'ere is what we recommend.';
     $('#done-profile').textContent = p[0];
-    $('#done-text').textContent = p[1] + '';
+    $('#done-text').textContent = p[1] + ' We recommend our ' + lvl[1] + '-risk strategies.';
+    $('#rec-link').href = 'https://www.flamebackcapital.com/strategies?risk_level=' + lvl[0];
   }
 })();

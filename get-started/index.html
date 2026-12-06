@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=1796497265">
 <link rel="stylesheet" href="../assets/home.css?v=1796497265">
-<link rel="stylesheet" href="../assets/onboard.css?v=1796529488">
+<link rel="stylesheet" href="../assets/onboard.css?v=1796532844">
 <script src="../assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -217,6 +217,19 @@
     </form>
   </div>
 
+  <div class="ob-step" data-step="rec">
+    <p class="eyebrow">Recommendation</p>
+    <h2 id="rec-title">Our recommendation for you.</h2>
+    <p class="lead">Based on your risk profile, priorities and circumstances, Flameback recommends:</p>
+    <div class="ob-result">
+      <p class="ob-tag">Your risk profile</p>
+      <p class="ob-profile" id="done-profile"></p>
+      <p id="done-text"></p>
+      <p><a class="link" id="rec-link" href="https://www.flamebackcapital.com/strategies" target="_blank" rel="noopener">See the strategies at this risk level</a></p>
+    </div>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
+  </div>
+
   <div class="ob-step" data-step="kyc">
     <p class="eyebrow">KYC</p>
     <h2>Your details, exactly as on your PAN.</h2>
@@ -227,25 +240,81 @@
       <label class="ob-full">Full name as on your PAN<input name="pname" required></label>
       <label class="ob-full">Address<textarea name="addr" rows="3" required></textarea></label>
       <p class="ob-err ob-full" aria-live="polite"></p>
-      <button class="btn ob-full" type="submit">Finish</button>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="agreement">
+    <p class="eyebrow">Agreement</p>
+    <h2>Review and sign your agreement with Flameback Capital Private Limited.</h2>
+    <form class="ob-form" id="f-agree" novalidate>
+      <div class="ob-full ob-doc"><p class="ob-tag">Investment Advisory Agreement</p><p>The agreement sets out the advice we give you, our fees, your rights and how either side can end it. In the live app you read and sign the full agreement here.</p></div>
+      <label class="ob-full ob-check"><input type="checkbox" name="ok" required> I have read the agreement and I agree to sign it.</label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Sign &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="plan">
+    <p class="eyebrow">Select plan</p>
+    <h2>Choose your subscription plan.</h2>
+    <div class="ob-plans"><button type="button" class="ob-plan" data-plan="monthly" data-rate="0.075%" data-name="Monthly Billing Plan" aria-pressed="false"><span class="ob-plan-name">Monthly Billing Plan</span><span class="ob-plan-rate">0.075%</span><span class="ob-plan-of">of average daily value of the past 30 days.</span><span class="ob-plan-eff">0.08% effective annual rate</span><ul><li>&#8377;10,000 initial advisory fee adjusted against the monthly AUM fee</li><li>Pay &#8377;75 every month for every &#8377;1 lakh of portfolio value</li><li>Billed on the first day of every month</li><li>Calculated based on the weighted average daily portfolio value of the past month</li><li>Pay via E-Mandate, UPI Auto Pay or Debit Card</li></ul></button><button type="button" class="ob-plan" data-plan="quarterly" data-rate="0.225%" data-name="Quarterly Billing Plan" aria-pressed="false"><span class="ob-plan-name">Quarterly Billing Plan</span><span class="ob-plan-rate">0.225%</span><span class="ob-plan-of">of average daily value of the past 90 days.</span><span class="ob-plan-eff">0.22% effective annual rate</span><ul><li>&#8377;10,000 initial advisory fee adjusted against the quarterly AUM fee</li><li>Pay &#8377;225 every quarter for every &#8377;1 lakh of portfolio value</li><li>Billed on the first day of every July, October, January and March</li><li>Calculated based on the weighted average daily portfolio value of the past quarter</li><li>Pay via E-Mandate, UPI Auto Pay or Debit Card</li></ul></button><button type="button" class="ob-plan" data-plan="yearly" data-rate="0.90%" data-name="Yearly Billing Plan" aria-pressed="false"><span class="ob-plan-name">Yearly Billing Plan</span><span class="ob-plan-rate">0.90%</span><span class="ob-plan-of">of average daily value of the past 365 days.</span><span class="ob-plan-eff">0.90% effective annual rate</span><ul><li>&#8377;10,000 initial advisory fee adjusted against the 0.9% yearly AUM fee</li><li>Pay &#8377;900 every year for every &#8377;1 lakh of portfolio value</li><li>Billed on the first day of every January</li><li>Calculated based on the weighted average daily portfolio value of the past year</li><li>Pay via E-Mandate, UPI Auto Pay or Debit Card</li></ul></button></div>
+    <p class="ob-err" id="plan-err" aria-live="polite"></p>
+    <div class="ob-actions"><button class="btn" type="button" id="plan-go">Continue &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="payment">
+    <p class="eyebrow">Authorise payment</p>
+    <h2>Pay the initial advisory fee &amp; authorise auto-debits.</h2>
+    <h3>Upfront fee</h3>
+    <table class="ob-fee">
+      <tr><td>Initial advisory fee</td><td>10,000.00</td></tr>
+      <tr><td>Discount</td><td id="fee-disc">0.00</td></tr>
+      <tr><td>SGST at 9%</td><td id="fee-sgst">900.00</td></tr>
+      <tr><td>CGST at 9%</td><td id="fee-cgst">900.00</td></tr>
+      <tr class="ob-fee-total"><td>Total payable</td><td id="fee-total">11,800.00</td></tr>
+    </table>
+    <h3>Recurring fee</h3>
+    <table class="ob-fee">
+      <tr><td>Applicable AUM-based % fee</td><td id="fee-rate"></td></tr>
+      <tr><td>GST %</td><td>18%</td></tr>
+      <tr><td>Billing frequency</td><td id="fee-plan"></td></tr>
+      <tr class="ob-fee-note"><td colspan="2">* The AUM-based fee will be calculated based on the portfolio&rsquo;s average daily value over the selected period.</td></tr>
+      <tr class="ob-fee-note"><td colspan="2">** Billing will be calculated on a prorated basis from the start date to the end of the selected billing period.</td></tr>
+    </table>
+    <form class="ob-form" id="f-pay" novalidate>
+      <label class="ob-full"><span>GST number <em>Optional</em></span><input name="gst" maxlength="15" autocapitalize="characters"></label>
+      <label class="ob-full"><span>Discount code <em>Optional</em></span><span class="ob-code"><input name="code" placeholder="Enter discount code (if any)"><button class="btn-line" type="button" id="code-apply">Apply</button></span><small id="code-msg"></small></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Checkout &rarr;</button>
+      <p class="ob-full ob-fine">In the live app, you are redirected to the payment gateway here. This preview takes no payment.</p>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="brokers">
+    <p class="eyebrow">Brokers</p>
+    <h2>Connect your broker for automated trade placement.</h2>
+    <p class="lead">Your money and shares stay in your own broker account. Connecting it lets us place the trades you approve.</p>
+    <div class="ob-opts ob-opts-grid" data-q="broker"><button type="button" data-v="Zerodha"><strong>Zerodha</strong></button><button type="button" data-v="Groww"><strong>Groww</strong></button><button type="button" data-v="Upstox"><strong>Upstox</strong></button><button type="button" data-v="Angel One"><strong>Angel One</strong></button><button type="button" data-v="ICICI Direct"><strong>ICICI Direct</strong></button><button type="button" data-v="HDFC Securities"><strong>HDFC Securities</strong></button><button type="button" data-v="Kotak Securities"><strong>Kotak Securities</strong></button><button type="button" data-v="Other"><strong>Other</strong></button></div>
+    <p class="ob-fine">In the live app you log in to your broker here to connect it.</p>
+  </div>
+
+  <div class="ob-step" data-step="deploy">
+    <p class="eyebrow">Deploy your first strategy</p>
+    <h2>Review and invest in your first strategy.</h2>
+    <form class="ob-form" id="f-deploy" novalidate>
+      <div class="ob-full ob-result"><p class="ob-tag">Your strategy</p><p id="deploy-name" style="font-family:var(--head);font-size:20px;color:var(--navy)"></p><p id="deploy-broker"></p></div>
+      <label class="ob-full">Amount to invest<span class="ob-pre"><span>&#8377;</span><input name="amount" inputmode="numeric" required></span><small>The minimum for Advisory is &#8377;10 lakh.</small></label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Deploy &rarr;</button>
     </form>
   </div>
 
   <div class="ob-step" data-step="done">
     <p class="eyebrow">All done</p>
-    <h2 id="done-title">Thank you.</h2>
-    <div class="ob-result">
-      <p class="ob-tag">Your risk profile (indicative)</p>
-      <p class="ob-profile" id="done-profile"></p>
-      <p id="done-text"></p>
-    </div>
-    <h3 class="ob-next">What happens next</h3>
-    <ol class="ob-list">
-      <li>An adviser reviews your answers and your KYC.</li>
-      <li>We call you within one business day to agree your risk profile and your Advisory plan.</li>
-      <li>We help you sign the agreement and open your account.</li>
-    </ol>
-    <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Pick a time for the call</a><a class="link" href="../">Back to home</a></div>
+    <h2 id="done-title">You&rsquo;re invested.</h2>
+    <div class="ob-result"><p>We send the trades for your first strategy to your broker, and you can see every holding in your Flameback account. This is a design preview, so nothing was sent, paid or invested.</p></div>
+    <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Schedule a call</a><a class="link" href="../">Back to home</a></div>
   </div>
 
   <aside class="ob-help">Prefer help? <a href="https://wa.me/+919606200921">WhatsApp an adviser</a> or <a href="https://argus.flameback.com/#/book">schedule a call</a>.</aside>
@@ -256,6 +325,6 @@
 <footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
   <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Investment Advisors, SEBI RIA No. INA200013798, a unit of Flameback Capital Private Limited. Your final risk profile and the service we recommend are agreed with an adviser. Investment in securities markets is subject to market risks.</p>
 </div></footer>
-<script src="../assets/onboard.js?v=1796529488"></script>
+<script src="../assets/onboard.js?v=1796532844"></script>
 </body>
 </html>
