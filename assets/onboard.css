@@ -80,3 +80,6 @@
 .ob-disclaim{padding:16px 18px;border-left:3px solid var(--brick);background:var(--panel)} .ob-disclaim p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--body)}
 .ob-body{max-width:640px;margin:0;font-size:15.5px;line-height:1.7;color:var(--body)}
 .ob-meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden} .ob-meter span{display:block;height:100%;background:var(--brick)}
+
+.ob-paths.ob-one{grid-template-columns:minmax(0,1fr);max-width:620px}
+.ob-other{margin:22px 0 0;font-size:14px;color:var(--muted)} .ob-other a{color:var(--brick)}

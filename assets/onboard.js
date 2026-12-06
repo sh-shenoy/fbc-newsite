@@ -3,7 +3,16 @@
 (function () {
   var ORDER = ['who', 'you', 'age', 'money', 'worth', 'dependants', 'home', 'streams', 'security', 'outlook', 'family', 'drop', 'pick', 'experience', 'goal', 'restrictions', 'kyc', 'done'];
   var PRODUCTS = { advisory: 'Advisory', pms: 'Portfolio Management Service', qx: 'QX India', global: 'Global investing', usa: 'Flameback USA' };
-  var product = PRODUCTS[new URLSearchParams(location.search).get('product')] || '';
+  var key = new URLSearchParams(location.search).get('product'), product = PRODUCTS[key] || '';
+
+  // Only Advisory opens online here (Flameback USA has its own page). PMS, QX and Global investing: an adviser opens it with you.
+  if (key === 'pms' || key === 'qx' || key === 'global') {
+    document.getElementById('ob-diy').hidden = true;
+    document.getElementById('ob-other').hidden = true;
+    document.querySelector('.ob-paths').classList.add('ob-one');
+    document.querySelector('.ob-primary .ob-tag').hidden = true;
+    document.getElementById('ob-adv-text').textContent = 'You can\u2019t open ' + product + ' online yet. We talk to you, understand what you want from your money, and open your account with you, all the way to investing it.';
+  }
   var answers = {}, chips = {}, history = [];
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -145,6 +154,6 @@
       : ['Aggressive', 'You are after growth and are comfortable with large swings.'];
     $('#done-title').textContent = 'Thank you' + (answers.first ? ', ' + answers.first : '') + '.';
     $('#done-profile').textContent = p[0];
-    $('#done-text').textContent = p[1] + (product ? ' You were looking at ' + product + '; we will confirm it suits you.' : '');
+    $('#done-text').textContent = p[1] + '';
   }
 })();
