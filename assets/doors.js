@@ -26,7 +26,7 @@
     },
     usa: {
       tag: 'Flameback USA', title: 'Invest in the US, wherever you live.',
-      text: 'For investors who live outside India. We build and manage a US portfolio for you in your own Interactive Brokers account, by the same rules that we use in India.',
+      text: 'Start from $10,000; the fee is 0.9% a year of the assets we manage. For investors who live outside India. We build and manage a US portfolio for you in your own Interactive Brokers account, by the same rules that we use in India.',
       url: 'usa/', site: 'flamebackusa.com'
     }
   };
