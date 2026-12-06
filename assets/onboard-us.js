@@ -56,6 +56,35 @@
     });
   });
 
+  // Tax residency: add more countries.
+  var taxRows = $('#tax-rows'), first = $('.ob-taxrow', taxRows);
+  $('#tax-add').addEventListener('click', function () {
+    var r = first.cloneNode(true);
+    $$('select, input', r).forEach(function (x) { x.value = ''; });
+    var d = $('.ob-del', r); d.hidden = false; d.addEventListener('click', function () { r.remove(); });
+    taxRows.appendChild(r);
+  });
+
+  // Investment experience: Stocks to start, add other asset classes as in the app.
+  var expRows = $('#exp-rows'), tpl = $('#exp-row');
+  function addExp(asset, btn) {
+    var r = tpl.content.firstElementChild.cloneNode(true);
+    $('.ob-asset', r).textContent = asset;
+    var d = $('.ob-del', r);
+    if (!btn) d.hidden = true;
+    else d.addEventListener('click', function () { r.remove(); btn.hidden = false; });
+    $$('input', r).forEach(function (el) { el.addEventListener('input', function () { el.value = el.value.replace(/\D/g, ''); }); });
+    expRows.appendChild(r);
+  }
+  addExp('Stocks');
+  $$('#exp-add .ob-add').forEach(function (b) { b.addEventListener('click', function () { b.hidden = true; addExp(b.getAttribute('data-asset'), b); }); });
+
+  // Source of wealth: the "used to fund" answer opens once the source is ticked.
+  $$('.ob-wrow').forEach(function (r) {
+    var c = $('input', r), sel = $('select', r);
+    c.addEventListener('change', function () { sel.disabled = !c.checked; sel.required = c.checked; if (!c.checked) sel.value = ''; });
+  });
+
   // Dollar fields: digits only, grouped as you type.
   function num(el) { var v = (el.value || '').replace(/[^\d]/g, ''); return v ? +v : 0; }
   $$('.ob-usd input').forEach(function (el) {
@@ -63,6 +92,8 @@
   });
 
   function label(el) {
+    if (el.closest('.ob-exprow')) return 'experience details for ' + $('.ob-asset', el.closest('.ob-exprow')).textContent.toLowerCase();
+    if (el.closest('.ob-wrow')) return 'answer to whether ' + el.closest('.ob-wrow').querySelector('input').value.toLowerCase() + ' funds the account';
     var l = el.closest('label'); if (!l) return 'this';
     var t = (l.querySelector('span:not(.ob-pre):not(.ob-pre span)') || l).childNodes[0].textContent.trim();
     return t.replace(/\(USD\)/, '').trim().toLowerCase();
@@ -71,6 +102,7 @@
   var CHECK = {
     'f-born': function (f) { return adult(f.dob.value) ? '' : 'You need to be 18 or older to open an account.'; },
     'f-contact': function (f) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()) ? (f.phone.value.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid phone number.') : 'Please enter a valid email.'; },
+    'f-wealth': function (f) { return $$('.ob-wrow input:checked', f).length ? '' : 'Please tick at least one source of wealth.'; },
     'f-invest': function (f) { return num(f.initial) >= 10000 ? '' : 'The minimum initial investment is $10,000.'; }
   };
 
@@ -81,6 +113,9 @@
       var msg = '';
       $$('[required]', f).some(function (el) {
         if (el.type === 'checkbox' ? !el.checked : !el.value.trim()) {
+          var er = el.closest('.ob-exprow'), wr = el.closest('.ob-wrow');
+          if (er) { msg = 'Please fill in ' + $('.ob-asset', er).textContent + ': knowledge level, years trading and trades per year.'; return true; }
+          if (wr) { msg = 'Please say whether ' + $('input', wr).value.toLowerCase() + ' is used to fund the account.'; return true; }
           msg = el.type === 'checkbox' ? 'Please tick the box to confirm.' : (el.tagName === 'SELECT' ? 'Please choose your ' : 'Please enter your ') + label(el) + '.';
           return true;
         }
@@ -110,5 +145,7 @@
       $('#rec-name').textContent = 'Flameback ' + p + ' Portfolio';
       $('#rec-text').textContent = 'An all-ETF portfolio matched to your risk score, held in your own Interactive Brokers account.';
     }
+    $('#deploy-name').textContent = $('#rec-name').textContent;
+    $('#deploy-text').textContent = $('#rec-text').textContent;
   }
 })();

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../assets/site.css?v=1796497265">
 <link rel="stylesheet" href="../../assets/home.css?v=1796497265">
-<link rel="stylesheet" href="../../assets/onboard.css?v=1796528989">
+<link rel="stylesheet" href="../../assets/onboard.css?v=1796529488">
 <script src="../../assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -129,10 +129,12 @@
   <div class="ob-step" data-step="tax">
     <p class="eyebrow">Tax residency</p>
     <h2>Where are you resident for tax?</h2>
-    <p class="lead">Add every country where you pay tax. An adviser helps you add more than one.</p>
+    <p class="lead">Add every country where you pay tax.</p>
     <form class="ob-form" id="f-tax" novalidate>
-      <label>Country<select name="tcountry" required><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Singapore</option><option>Canada</option><option>Australia</option><option>India</option><option>Other</option></select></label>
-      <label>Tax ID number<input name="tin" required><small>Your SSN or ITIN in the US, or your country&rsquo;s tax number (PAN in India).</small></label>
+      <div class="ob-full ob-rows" id="tax-rows">
+        <div class="ob-row ob-taxrow"><label>Country<select name="tcountry" required><option value="">Select</option><option>United States</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Singapore</option><option>Canada</option><option>Australia</option><option>India</option><option>Other</option></select></label><label>Tax ID number<input name="tin" required></label><button class="ob-del" type="button" aria-label="Remove" hidden>&times;</button></div>
+      </div>
+      <div class="ob-full"><button class="ob-add" type="button" id="tax-add">+ Add more</button></div>
       <p class="ob-err ob-full" aria-live="polite"></p>
       <button class="btn ob-full" type="submit">Continue &rarr;</button>
     </form>
@@ -203,19 +205,29 @@
 
   <div class="ob-step" data-step="traded">
     <p class="eyebrow">IBKR information</p>
-    <h2>Which of these have you traded?</h2>
-    <p class="lead">Tick all that apply. Leave them blank if none.</p>
-    <div class="ob-chips ob-multi" data-chip="traded"><button type="button" data-v="stocks">Stocks</button><button type="button" data-v="bonds">Bonds</button><button type="button" data-v="options">Options</button><button type="button" data-v="futures">Futures</button><button type="button" data-v="forex">Forex</button><button type="button" data-v="margin">Margin</button></div>
+    <h2>Investment experience</h2>
     <p class="ob-fine">Flameback Capital USA, Inc. does not trade individual equities, options, futures, forwards, foreign exchange or other derivatives, and does not use margin or leverage at the account level.</p>
-    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
+    <form class="ob-form" id="f-exp" novalidate>
+      <div class="ob-full ob-table">
+        <div class="ob-thead"><span>Asset class</span><span>Knowledge level</span><span>Years trading</span><span>No. of trades per year</span></div>
+        <div id="exp-rows"></div>
+      </div>
+      <div class="ob-full ob-addrow" id="exp-add"><button class="ob-add" type="button" data-asset="Bonds">+ Add bonds</button><button class="ob-add" type="button" data-asset="Options">+ Add options</button><button class="ob-add" type="button" data-asset="Futures">+ Add futures</button><button class="ob-add" type="button" data-asset="Forex">+ Add forex</button><button class="ob-add" type="button" data-asset="Margin">+ Add margin</button></div>
+      <template id="exp-row"><div class="ob-row ob-exprow"><span class="ob-asset"></span><label><span class="ob-sr">Knowledge level</span><select required><option value="">Select</option><option>None</option><option>Limited</option><option>Good</option><option>Extensive</option></select></label><label><span class="ob-sr">Years trading</span><input inputmode="numeric" required></label><label><span class="ob-sr">No. of trades per year</span><input inputmode="numeric" required></label><button class="ob-del" type="button" aria-label="Remove">&times;</button></div></template>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Continue &rarr;</button>
+    </form>
   </div>
 
   <div class="ob-step" data-step="wealth">
     <p class="eyebrow">IBKR information</p>
     <h2>Source of wealth</h2>
-    <p class="lead">Tick all that apply.</p>
+    <p class="lead">Tick every source, and tell us if it is used to fund the account.</p>
     <form class="ob-form" id="f-wealth" novalidate>
-      <div class="ob-full ob-field"><span>Where does your wealth come from?</span><div class="ob-chips ob-multi" data-chip="wealth" data-required><button type="button" data-v="employment">Income from employment</button><button type="button" data-v="business">Business</button><button type="button" data-v="savings">Savings</button><button type="button" data-v="investments">Investments</button><button type="button" data-v="inheritance">Inheritance or gift</button><button type="button" data-v="property">Property</button><button type="button" data-v="pension">Pension</button></div></div>
+      <div class="ob-full ob-table">
+        <div class="ob-thead ob-two"><span>Source of wealth</span><span>Is this source used to fund the account?</span></div>
+        <div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Income from employment"> Income from employment</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Business"> Business</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Savings"> Savings</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Investments"> Investments</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Inheritance or gift"> Inheritance or gift</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Property"> Property</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div><div class="ob-row ob-wrow"><label class="ob-check"><input type="checkbox" value="Pension"> Pension</label><select disabled aria-label="Is this source used to fund the account?"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+      </div>
       <p class="ob-err ob-full" aria-live="polite"></p>
       <button class="btn ob-full" type="submit">Continue &rarr;</button>
     </form>
@@ -313,10 +325,47 @@
     <div class="ob-actions"><button class="btn" type="button" data-cont>I agree &rarr;</button></div>
   </div>
 
-  <div class="ob-step" data-step="done">
+  <div class="ob-step" data-step="brokerapp">
     <p class="eyebrow">Broker application</p>
     <h2>Your Interactive Brokers application</h2>
-    <div class="ob-result"><p>In the live app, your application to open an Interactive Brokers account is submitted here, and we let you know when it is ready. This is a design preview, so nothing was sent.</p></div>
+    <div class="ob-result"><p>Your application to create an IBKR account has been submitted. We will let you know when it is ready.</p></div>
+    <p class="ob-fine">Design preview: in the live app the application is submitted here. Nothing was sent.</p>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="fund">
+    <p class="eyebrow">Fund your account</p>
+    <h2>Add at least $10,000 to your Interactive Brokers account.</h2>
+    <p class="lead">Funding happens in the IBKR portal.</p>
+    <div class="ob-actions"><a class="btn-line" href="https://www.interactivebrokers.com/sso/Login" target="_blank" rel="noopener">Open the IBKR portal</a><button class="btn" type="button" data-cont>I&rsquo;ve added the money &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="agreement">
+    <p class="eyebrow">Agreement</p>
+    <h2>Review and sign your agreement with Flameback Capital USA, Inc.</h2>
+    <form class="ob-form" id="f-agree" novalidate>
+      <div class="ob-full ob-doc"><p class="ob-tag">Investment Management Agreement</p><p>The agreement sets out the service, the discretionary authority you grant us, the fee of 0.9% a year of the assets we manage, and how either side can end it. In the live app you read and sign the full agreement here.</p></div>
+      <label class="ob-full ob-check"><input type="checkbox" name="ok" required> I have read the agreement and I agree to sign it.</label>
+      <p class="ob-err ob-full" aria-live="polite"></p>
+      <button class="btn ob-full" type="submit">Sign &rarr;</button>
+    </form>
+  </div>
+
+  <div class="ob-step" data-step="deploy">
+    <p class="eyebrow">Deploy</p>
+    <h2>Review and invest in your first strategy.</h2>
+    <div class="ob-result">
+      <p class="ob-tag">Your strategy</p>
+      <p id="deploy-name" style="font-family:var(--head);font-size:20px;color:var(--navy)"></p>
+      <p id="deploy-text"></p>
+    </div>
+    <div class="ob-actions"><button class="btn" type="button" data-cont>Invest &rarr;</button></div>
+  </div>
+
+  <div class="ob-step" data-step="done">
+    <p class="eyebrow">All done</p>
+    <h2>You&rsquo;re invested.</h2>
+    <div class="ob-result"><p>We place the trades for your first strategy in your Interactive Brokers account, and you can see every holding there and in your Flameback account. This is a design preview, so nothing was sent or invested.</p></div>
     <div class="ob-actions"><a class="btn" href="https://argus.flameback.com/#/book">Schedule a call</a><a class="link" href="../../usa/">Back to Flameback USA</a></div>
   </div>
 
@@ -335,6 +384,6 @@
 <footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
   <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Capital USA, Inc. is registered as an investment adviser with the U.S. Securities and Exchange Commission. Registration does not imply a certain level of skill or training. Investing involves risk, including the loss of principal.</p>
 </div></footer>
-<script src="../../assets/onboard-us.js?v=1796528989"></script>
+<script src="../../assets/onboard-us.js?v=1796529488"></script>
 </body>
 </html>
