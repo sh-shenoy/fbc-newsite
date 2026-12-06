@@ -184,6 +184,20 @@
   });
   $('#f-deploy [name=amount]').addEventListener('input', function (e) { var n = num(e.target); e.target.value = n ? n.toLocaleString('en-IN') : ''; });
 
+  // Portfolio selection: our recommended risk level, or the one they prefer.
+  var LEVELS = { MODERATELY_LOW: 'moderately low', MODERATE: 'moderate', MODERATELY_HIGH: 'moderately high', HIGH: 'high', VERY_HIGH: 'very high' };
+  function pickLevel(v) {
+    $$('#rec-levels button').forEach(function (x) {
+      var k = x.getAttribute('data-v'), t = LEVELS[k];
+      x.setAttribute('aria-pressed', String(k === v));
+      x.textContent = t.charAt(0).toUpperCase() + t.slice(1) + (k === answers.recLevel ? ' (recommended)' : '');
+    });
+    answers.strategy = 'A Flameback ' + LEVELS[v] + '-risk strategy';
+    $('#rec-link').href = 'https://www.flamebackcapital.com/strategies?risk_level=' + v;
+    $('#rec-note').textContent = v === answers.recLevel ? '' : 'You chose a different level from the one we recommend. That is your choice; we note it on your profile.';
+  }
+  $$('#rec-levels button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { pickLevel(b.getAttribute('data-v')); }, 0); }); });
+
   // Indicative score: each answer on a 1-4 scale, averaged. The adviser agrees the final profile.
   function result() {
     var s = [];
@@ -202,10 +216,9 @@
       : ['Aggressive', 'You are after growth and are comfortable with large swings.'];
     // The app's strategies are grouped by risk level; link to the matching list.
     var lvl = { Conservative: ['MODERATELY_LOW', 'moderately low'], Moderate: ['MODERATE', 'moderate'], Growth: ['MODERATELY_HIGH', 'moderately high'], Aggressive: ['HIGH', 'high'] }[p[0]];
-    answers.strategy = 'A Flameback ' + lvl[1] + '-risk strategy';
+    answers.recLevel = lvl[0]; pickLevel(lvl[0]);
     $('#rec-title').textContent = (answers.first ? answers.first + ', h' : 'H') + 'ere is what we recommend.';
     $('#done-profile').textContent = p[0];
     $('#done-text').textContent = p[1] + ' We recommend our ' + lvl[1] + '-risk strategies.';
-    $('#rec-link').href = 'https://www.flamebackcapital.com/strategies?risk_level=' + lvl[0];
   }
 })();

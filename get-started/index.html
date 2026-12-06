@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css?v=1796497265">
 <link rel="stylesheet" href="../assets/home.css?v=1796497265">
-<link rel="stylesheet" href="../assets/onboard.css?v=1796550971">
+<link rel="stylesheet" href="../assets/onboard.css?v=1796552404">
 <script src="../assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -227,6 +227,10 @@
       <p id="done-text"></p>
       <p><a class="link" id="rec-link" href="https://www.flamebackcapital.com/strategies" target="_blank" rel="noopener">See the strategies at this risk level</a></p>
     </div>
+    <div class="ob-field"><span>Go with our recommendation, or pick the risk level you prefer.</span>
+      <div class="ob-chips" data-chip="level" id="rec-levels"><button type="button" data-v="MODERATELY_LOW">Moderately low</button><button type="button" data-v="MODERATE">Moderate</button><button type="button" data-v="MODERATELY_HIGH">Moderately high</button><button type="button" data-v="HIGH">High</button><button type="button" data-v="VERY_HIGH">Very high</button></div>
+      <small id="rec-note"></small>
+    </div>
     <div class="ob-actions"><button class="btn" type="button" data-cont>Continue &rarr;</button></div>
   </div>
 
@@ -294,9 +298,9 @@
   <div class="ob-step" data-step="brokers">
     <p class="eyebrow">Brokers</p>
     <h2>Connect your broker for automated trade placement.</h2>
-    <p class="lead">Your money and shares stay in your own broker account. Connecting it lets us place the trades you approve.</p>
-    <div class="ob-opts ob-opts-grid" data-q="broker"><button type="button" data-v="Zerodha"><strong>Zerodha</strong></button><button type="button" data-v="Groww"><strong>Groww</strong></button><button type="button" data-v="Upstox"><strong>Upstox</strong></button><button type="button" data-v="Angel One"><strong>Angel One</strong></button><button type="button" data-v="ICICI Direct"><strong>ICICI Direct</strong></button><button type="button" data-v="HDFC Securities"><strong>HDFC Securities</strong></button><button type="button" data-v="Kotak Securities"><strong>Kotak Securities</strong></button><button type="button" data-v="Other"><strong>Other</strong></button></div>
-    <p class="ob-fine">In the live app you log in to your broker here to connect it.</p>
+    <p class="lead">Your money and shares stay in your own broker account.</p>
+    <div class="ob-opts" data-q="broker"><button type="button" data-v="Zerodha"><strong>Zerodha</strong></button><button type="button" data-v="Alice Blue"><strong>Alice Blue</strong></button><button type="button" data-v="INDmoney"><strong>INDmoney</strong></button></div>
+    <p class="ob-fine">In the live app you log in to your broker here to connect it. In this preview nothing is connected.</p>
   </div>
 
   <div class="ob-step" data-step="deploy">
@@ -325,6 +329,6 @@
 <footer class="ftr" style="background:#1B2A4A;color:#EDEDED;padding:36px 0;font-size:12px;line-height:1.6;margin-top:72px"><div class="wrap">
   <p style="margin:0;color:#CFD6E6;max-width:900px">Flameback Investment Advisors, SEBI RIA No. INA200013798, a unit of Flameback Capital Private Limited. Your final risk profile and the service we recommend are agreed with an adviser. Investment in securities markets is subject to market risks.</p>
 </div></footer>
-<script src="../assets/onboard.js?v=1796550971"></script>
+<script src="../assets/onboard.js?v=1796552404"></script>
 </body>
 </html>
