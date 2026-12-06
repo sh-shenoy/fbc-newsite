@@ -56,7 +56,6 @@
     }
   };
 
-  var KEY = 'fb-door';
   var state = { from: null, to: null };
   var $ = function (s) { return document.querySelector(s); };
   var steps = { from: $('#step-from'), to: $('#step-to'), result: $('#result') };
@@ -107,7 +106,6 @@
     if (!animate) [].forEach.call(document.querySelectorAll('#cards .card'), function (c) { c.classList.remove('flip'); });
     $('#result-fine').textContent = d.fine || '';
     $('#result-fine').hidden = !d.fine;
-    try { localStorage.setItem(KEY, state.from + '-' + state.to); } catch (e) {}
     go('result', animate);
   }
 
@@ -131,14 +129,10 @@
   $('#change-from').addEventListener('click', function () { state = { from: null, to: null }; render(true); });
   $('#restart').addEventListener('click', function () {
     state = { from: null, to: null };
-    try { localStorage.removeItem(KEY); } catch (e) {}
     render(true);
   });
 
-  // A returning visitor sees the door they chose last time.
-  try {
-    var saved = (localStorage.getItem(KEY) || '').split('-');
-    if (DOORS[saved.join('-')]) { state.from = saved[0]; state.to = saved[1]; }
-  } catch (e) {}
+  // Every visit starts fresh: nothing is remembered between page loads. Clear any answer an older version saved.
+  try { localStorage.removeItem('fb-door'); } catch (e) {}
   render(false);
 })();
