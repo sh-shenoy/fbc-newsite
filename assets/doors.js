@@ -59,12 +59,18 @@
   var KEY = 'fb-door';
   var state = { from: null, to: null };
   var $ = function (s) { return document.querySelector(s); };
-  var stepTo = $('#step-to'), result = $('#result');
+  var steps = { from: $('#step-from'), to: $('#step-to'), result: $('#result') };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SAY = {
+    from: 'First things first: where do you live?',
+    to: { 'in': 'Lovely. Now, where should your money grow?', out: 'Hello from afar! Now, where should your money grow?' },
+    result: 'Here’s your way in!'
+  };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function card(p) {
-    return '<article class="card"><p class="tag">' + esc(p.tag) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
+  function card(p, i) {
+    return '<article class="card flip" style="animation-delay:' + (i * 140) + 'ms"><p class="tag">' + esc(p.tag) + '</p><h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
       '<div class="go"><a class="btn" href="' + esc(p.url) + '">Explore' + ARROW + '</a><a class="link" href="get-started/?product=' + esc(p.key) + '">Get started</a></div></article>';
   }
 
@@ -74,41 +80,65 @@
     });
   }
 
-  function render(scroll) {
+  // The woodpecker hops and says something new each time the question changes.
+  function guide(text, animate) {
+    var b = $('#bubble'), bird = $('#bird');
+    b.textContent = text;
+    if (!animate || reduce) return;
+    [b, bird].forEach(function (el, n) { var c = n ? 'hop' : 'say'; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); });
+  }
+
+  function go(name, animate) {
+    Object.keys(steps).forEach(function (k) { steps[k].classList.toggle('on', k === name); });
+    guide(name === 'to' ? SAY.to[state.from] : SAY[name], animate);
+    var top = $('#doors').getBoundingClientRect().top;
+    if (animate && top < 0) $('#doors').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function render(animate) {
     press('from', state.from); press('to', state.to);
-    stepTo.hidden = !state.from;
-    var d = state.from && state.to && DOORS[state.from + '-' + state.to];
-    result.hidden = !d;
-    if (!d) return;
-    $('#result-title').textContent = d.title;
+    if (!state.from) return go('from', animate);
+    $('#picked-from').textContent = state.from === 'in' ? 'in India' : 'outside India';
+    var d = state.to && DOORS[state.from + '-' + state.to];
+    if (!d) return go('to', animate);
+    $('#result-title').textContent = d.title + '.';
     $('#result-lead').textContent = d.lead;
-    $('#cards').innerHTML = d.products.map(function (k) { var p = PRODUCTS[k]; p.key = k; return card(p); }).join('');
+    $('#cards').innerHTML = d.products.map(function (k, i) { var p = PRODUCTS[k]; p.key = k; return card(p, animate ? i : 0); }).join('');
+    if (!animate) [].forEach.call(document.querySelectorAll('#cards .card'), function (c) { c.classList.remove('flip'); });
     $('#result-fine').textContent = d.fine || '';
     $('#result-fine').hidden = !d.fine;
     try { localStorage.setItem(KEY, state.from + '-' + state.to); } catch (e) {}
-    if (scroll) result.scrollIntoView({ block: 'start' });
+    go('result', animate);
   }
+
+  // A short pause so the tick shows before the next question slides in.
+  function after(fn) { setTimeout(fn, reduce ? 0 : 260); }
 
   document.querySelectorAll('[data-from]').forEach(function (b) {
     b.addEventListener('click', function () {
-      state.from = b.getAttribute('data-from');
-      render(false);
-      if (!state.to) stepTo.scrollIntoView({ block: 'nearest' });
+      state.from = b.getAttribute('data-from'); state.to = null;
+      press('from', state.from);
+      after(function () { render(true); });
     });
   });
   document.querySelectorAll('[data-to]').forEach(function (b) {
-    b.addEventListener('click', function () { state.to = b.getAttribute('data-to'); render(true); });
+    b.addEventListener('click', function () {
+      state.to = b.getAttribute('data-to');
+      press('to', state.to);
+      after(function () { render(true); });
+    });
   });
+  $('#change-from').addEventListener('click', function () { state = { from: null, to: null }; render(true); });
   $('#restart').addEventListener('click', function () {
     state = { from: null, to: null };
     try { localStorage.removeItem(KEY); } catch (e) {}
-    render(false);
-    $('#step-from').scrollIntoView({ block: 'start' });
+    render(true);
   });
 
   // A returning visitor sees the door they chose last time.
   try {
     var saved = (localStorage.getItem(KEY) || '').split('-');
-    if (DOORS[saved.join('-')]) { state.from = saved[0]; state.to = saved[1]; render(false); }
+    if (DOORS[saved.join('-')]) { state.from = saved[0]; state.to = saved[1]; }
   } catch (e) {}
+  render(false);
 })();

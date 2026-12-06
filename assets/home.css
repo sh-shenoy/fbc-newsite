@@ -136,3 +136,38 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
   .hdr nav{gap:16px;font-size:14px}
   .hdr nav .btn-line{position:absolute;right:20px;top:10px}
 }
+
+/* Doors as a little game: one question at a time, a woodpecker guide, a card reveal */
+.doors-hand{font-family:var(--hand);font-weight:600;font-size:clamp(40px,5.4vw,60px);letter-spacing:0;line-height:1.05;color:var(--navy)}
+.doors-note{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.quest{display:grid;grid-template-columns:170px minmax(0,1fr);gap:36px;align-items:start;margin-top:30px}
+.guide{position:sticky;top:110px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bird{width:110px;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 80%,transparent 100%);transform-origin:50% 90%}
+.bird.hop{animation:hop .55s ease}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-6deg)}55%{transform:translateY(0) rotate(0)}70%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.bubble{position:relative;margin:0;padding:10px 14px;border:1.5px solid var(--navy);border-radius:14px;background:var(--panel);font-family:var(--hand);font-weight:600;font-size:21px;line-height:1.15;color:var(--navy);text-align:center}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;width:14px;height:14px;margin-left:-7px;background:var(--panel);border-right:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy);transform:rotate(45deg)}
+.bubble.say{animation:say .35s ease}
+@keyframes say{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.stage{position:relative;min-height:240px}
+.stage>.step{display:none;margin-top:0}
+.stage>.step.on{display:flex;animation:slidein .42s cubic-bezier(.2,.7,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.picked{margin:-6px 0 0;font-size:14.5px;color:var(--body)} .picked .link{font-size:14.5px}
+.door:active{transform:scale(.98)}
+.door[aria-pressed="true"]::after{animation:tick .3s ease}
+@keyframes tick{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:1;transform:none}}
+.stage>.result{margin-top:0;padding-top:0;border-top:0}
+.reveal-title{font-family:var(--hand);font-weight:600;font-size:38px;line-height:1;color:var(--brick)}
+.result-sub{margin:0;font-size:16px;line-height:1.6;color:var(--body);max-width:760px} .result-sub strong{color:var(--navy)}
+.cards{perspective:1200px}
+.cards .card.flip{animation:flip .6s cubic-bezier(.2,.7,.2,1) both;backface-visibility:hidden}
+@keyframes flip{from{opacity:0;transform:rotateY(-90deg) translateY(10px)}60%{opacity:1}to{opacity:1;transform:rotateY(0)}}
+@media (max-width:760px){
+  .quest{grid-template-columns:minmax(0,1fr);gap:14px}
+  .guide{position:static;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px}
+  .bird{width:54px}
+  .bubble{font-size:19px;text-align:left}
+  .bubble::after{left:-8px;top:50%;bottom:auto;margin:-7px 0 0;border:0;border-left:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy)}
+}
+@media (prefers-reduced-motion:reduce){.bird.hop,.bubble.say,.stage>.step.on,.cards .card.flip,.door[aria-pressed="true"]::after{animation:none}}

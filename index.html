@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Caveat:wght@500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1796497265">
-<link rel="stylesheet" href="assets/home.css?v=1796497265">
+<link rel="stylesheet" href="assets/home.css?v=1796531313">
 <script src="assets/config.js?v=1796497265"></script>
 </head>
 <body>
@@ -48,11 +48,19 @@
 
 <section class="band" id="doors">
   <p class="eyebrow">Invest with us</p>
-  <h2>Two questions, and we will show you the way in.</h2>
+  <h2 class="doors-hand">Come, let&rsquo;s find your way in.</h2>
+  <p class="doors-note">Two quick taps.</p>
 
-  <div class="step" id="step-from">
-    <div class="step-head"><span class="step-num">1</span><h3>Where are you based?</h3></div>
-    <div class="doors" role="group" aria-label="Where are you based?">
+  <div class="quest">
+    <div class="guide" aria-hidden="true">
+      <p class="bubble" id="bubble">First things first: where do you live?</p>
+      <img class="bird" id="bird" src="assets/img/woodpecker.png?v=1796531313" alt="" width="250" height="460">
+    </div>
+
+    <div class="stage">
+      <div class="step on" id="step-from">
+        <div class="step-head"><span class="step-num">1</span><h3>Where are you based?</h3></div>
+        <div class="doors" role="group" aria-label="Where are you based?">
       <button class="door" type="button" data-from="in" aria-pressed="false">
         <img class="door-icon" src="assets/img/india.svg?v=1796495886" alt="" width="60" height="68">
         <span><strong>India</strong><span class="sub">I live in India.</span></span>
@@ -62,11 +70,12 @@
         <span><strong>Outside India</strong><span class="sub">I live in another country.</span></span>
       </button>
     </div>
-  </div>
+      </div>
 
-  <div class="step" id="step-to" hidden>
-    <div class="step-head"><span class="step-num">2</span><h3>Where do you want to invest?</h3></div>
-    <div class="doors" role="group" aria-label="Where do you want to invest?">
+      <div class="step" id="step-to">
+        <div class="step-head"><span class="step-num">2</span><h3>Where do you want to invest?</h3></div>
+        <p class="picked">You live <strong id="picked-from"></strong> &middot; <button class="link" type="button" id="change-from">change</button></p>
+        <div class="doors" role="group" aria-label="Where do you want to invest?">
       <button class="door" type="button" data-to="in" aria-pressed="false">
         <span class="glyph" aria-hidden="true">&#8377;</span>
         <span><strong>India</strong><span class="sub">Indian stocks, ETFs and funds.</span></span>
@@ -76,16 +85,18 @@
         <span><strong>The US</strong><span class="sub">US stocks and ETFs.</span></span>
       </button>
     </div>
-  </div>
+      </div>
 
-  <div class="result" id="result" hidden aria-live="polite">
-    <div class="result-head">
-      <h3 id="result-title"></h3>
-      <button class="link" type="button" id="restart">Start again</button>
+      <div class="step result" id="result" aria-live="polite">
+        <div class="result-head">
+          <h3 class="reveal-title">Here&rsquo;s your way in &rarr;</h3>
+          <button class="link" type="button" id="restart">Start again</button>
+        </div>
+        <p class="result-sub"><strong id="result-title"></strong> <span id="result-lead"></span></p>
+        <div class="cards" id="cards"></div>
+        <p class="result-fine" id="result-fine"></p>
+      </div>
     </div>
-    <p class="lead" id="result-lead"></p>
-    <div class="cards" id="cards"></div>
-    <p class="result-fine" id="result-fine"></p>
   </div>
 </section>
 
@@ -231,7 +242,7 @@
 <img src="assets/upi-qr.png" alt="UPI QR code for flameback.ia@validicici"></div></div></div></details><details class="row" id="fb-pms"><summary><span class="rt">PMS</span><span class="rs">SEBI PMS Registration No: <span class="ph">To be supplied</span></span></summary><div class="rb"><h4>Policies</h4><ul><li><span class="np" aria-disabled="true">Terms and Conditions</span></li><li><span class="np" aria-disabled="true">Complaints</span></li><li><span class="np" aria-disabled="true">Disclosures</span></li><li><span class="np" aria-disabled="true">Privacy Policy</span></li><li><span class="np" aria-disabled="true">Investor Charter</span></li><li><span class="np" aria-disabled="true">Grievance Redressal</span></li><li><span class="np" aria-disabled="true">Refunds &amp; Cancellation Policy</span></li><li><span class="np" aria-disabled="true">Client Acceptance Policy</span></li><li><span class="np" aria-disabled="true">Anti-Money Laundering Policy</span></li><li><span class="np" aria-disabled="true">Accessibility Commitment</span></li></ul><div class="legal"><p>Portfolio Management Services (PMS) registration is separate from the Registered Investment Advisor registration above.</p><p>SEBI PMS Registration No: <span class="ph">To be supplied</span></p><p class="mut">Registration details to be supplied by Flameback and reviewed by compliance.</p></div></div></details><details class="row" id="fb-global"><summary><span class="rt">Global Investing</span><span class="rs">SCORES complaints, Oct. 31, 2026: 0 at start, 0 received, 0 resolved, 0 pending</span></summary><div class="rb"><h4>Policies</h4><ul><li><span class="np" aria-disabled="true">Terms and Conditions</span></li><li><span class="np" aria-disabled="true">Complaints</span></li><li><span class="np" aria-disabled="true">Disclosures</span></li><li><span class="np" aria-disabled="true">Privacy Policy</span></li><li><span class="np" aria-disabled="true">Investor Charter</span></li><li><span class="np" aria-disabled="true">Grievance Redressal</span></li><li><span class="np" aria-disabled="true">Refunds &amp; Cancellation Policy</span></li><li><span class="np" aria-disabled="true">Client Acceptance Policy</span></li><li><span class="np" aria-disabled="true">Anti-Money Laundering Policy</span></li><li><span class="np" aria-disabled="true">Accessibility Commitment</span></li></ul><h4>SCORES Complaints - Oct. 31, 2026</h4><table><tr><th>At the beginning of the month</th><th>Received during the month</th><th>Resolved during the month</th><th>Pending at the end of the month</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr></table><p class="mut">SCORES complaints status as of Oct. 31, 2026</p><p class="mut">Figures as on the current website. Needs updating every month.</p></div></details></div><div class="sec fine"><p>Flameback Capital Private Limited (CIN: U65999KA2016PTC096684)<br>No.61, MKK Road, Nagappa Block, Srirampuram, Bengaluru, Bengaluru (Bangalore) Urban, Karnataka, 560021</p><p>Investment in securities markets is subject to market risks. Read all the related documents carefully before investing.</p></div></div><script>document.querySelectorAll("#fb-legal [data-open]").forEach(function(a){a.addEventListener("click",function(e){var d=document.getElementById(a.getAttribute("data-open"));if(d){d.open=true;d.scrollIntoView({block:"start"});e.preventDefault()}})})</script></footer>
 
 <script src="assets/site.js?v=1796497265"></script>
-<script src="assets/doors.js?v=1796529144"></script>
+<script src="assets/doors.js?v=1796531313"></script>
 <script>document.querySelectorAll("#fb-legal [data-open]").forEach(function(a){a.addEventListener("click",function(e){var d=document.getElementById(a.getAttribute("data-open"));if(d){d.open=true;d.scrollIntoView({block:"start"});e.preventDefault()}})})</script>
 </body>
 </html>
